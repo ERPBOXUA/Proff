@@ -1,0 +1,92 @@
+<odoo>
+    <data noupdate="1">    
+        <record id="group_multi_branch" model="res.groups">
+            <field name="name">Multi Operating Branch</field>
+        </record>
+    </data>
+
+    <record id="rule_picking_operating_branch" model="ir.rule">
+        <field name="name">Picking Operating Branch</field>
+        <field name="model_id" ref="model_stock_picking"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[
+            '|', '|',
+            ('operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),
+            ('operating_branch_id', '=', False),
+            ('create_uid', '=', user.id)
+        ]</field>
+        <field name="groups" eval="False"/>
+    </record>
+
+    <record id="rule_sale_order_based_on_branch" model="ir.rule">
+        <field name="name">Sales Order by Operating Branch</field>
+        <field name="model_id" ref="model_sale_order"/>
+        <field name="domain_force">[
+            '|', '|', 
+            ('operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),  
+            ('operating_branch_id', '=', False), 
+            ('create_uid', '=', user.id)
+        ]</field>
+        <field name="groups" eval="False"/>
+    </record>
+
+    <record id="rule_purchase_operating_branch" model="ir.rule">
+        <field name="name">Purchase Operating Branch</field>
+        <field name="model_id" ref="model_purchase_order"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[
+            '|', '|',
+            ('operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),
+            ('operating_branch_id', '=', False),
+            ('create_uid', '=', user.id)
+        ]</field>
+        <field name="groups" eval="False"/>
+    </record>
+
+    <record id="rule_picking_branch_manager" model="ir.rule">
+        <field name="name">Picking Operating Branch</field>
+        <field name="model_id" ref="model_stock_picking"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="False"/>
+    </record>
+    
+    <record id="rule_product_product_operating_branch" model="ir.rule">
+        <field name="name">Product Product Operating Branch</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[
+            '|', '|',
+            ('product_tmpl_id.operating_branch_id', '=', False),
+            ('product_tmpl_id.operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),
+            ('create_uid', '=', user.id)
+        ]</field>
+        <field name="groups" eval="False"/>
+    </record>
+    
+    <record id="rule_warehouse_operating_branch" model="ir.rule">
+        <field name="name">Warehouse Operating Branch</field>
+        <field name="model_id" ref="model_stock_warehouse"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[
+            '|', '|',
+            ('operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),
+            ('operating_branch_id', '=', False),
+            ('create_uid', '=', user.id)
+        ]</field>
+        <field name="groups" eval="False"/>
+    </record>
+
+    <record id="rule_product_template_operating_branch" model="ir.rule">
+        <field name="name">Product Template Operating Branch</field>
+        <field name="model_id" ref="model_product_template"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[
+            '|', '|',
+            ('operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),
+            ('operating_branch_id', '=', False),
+            ('create_uid', '=', user.id)
+        ]</field>
+        <field name="groups" eval="False"/>
+    </record>
+</odoo>
