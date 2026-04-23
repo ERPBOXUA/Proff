@@ -7,10 +7,10 @@ class ResCompany(models.Model):
     multi_branch = fields.Boolean(string='Multi Branch?')
 
 
-class CustomerAccess(models.Model):
-    _inherit ='customer.access'
+#class CustomerAccess(models.Model):
+ #   _inherit ='customer.access'
 
-    operating_branch_id = fields.Many2one('operating.branch', string='Branch')
+  #  operating_branch_id = fields.Many2one('operating.branch', string='Branch')
     
 
 class ResUsers(models.Model):
