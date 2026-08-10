@@ -1,0 +1,41 @@
+<odoo>
+    <record id="calendar_event_team_form_view" model="ir.ui.view">
+        <field name="name">calendar.event.team.form</field>
+        <field name="model">calendar.event</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="before">
+                <group>
+                    <field name="team_ids" widget="many2many_tags"
+                           options="{'no_create': True,'no_create_edit': True}"/>
+                </group>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Meeting Details">
+                    <group string="Meeting Roles">
+                        <group>
+                            <field name="presenter_id" domain="[('id','in',partner_ids)]" widget="many2one_avatar"/>
+                            <field name="facilitator_id" domain="[('id','in',partner_ids)]" widget="many2one_avatar"/>
+                        </group>
+                        <group>
+                            <field name="note_taker_id" domain="[('id','in',partner_ids)]" widget="many2one_avatar"/>
+                            <field name="timekeeper_id" domain="[('id','in',partner_ids)]" widget="many2one_avatar"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="next_meeting"/>
+                    </group>
+                    <group string="Agenda Topics">
+                        <field name="agenda_topics" placeholder="Agenda Topics"/>
+                    </group>
+                    <group string="Action Items">
+                        <field name="action_items" placeholder="Action Items"/>
+                    </group>
+                    <group string="Conclusion">
+                        <field name="conclusion" placeholder="Conclusion"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

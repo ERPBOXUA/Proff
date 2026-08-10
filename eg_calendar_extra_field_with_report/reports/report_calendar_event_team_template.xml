@@ -1,0 +1,159 @@
+<odoo>
+    <template id="report_calendar_event_team_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div style="margin-top: 20px; margin-bottom: 30px;">
+                            <h1 style="font-size: 26px; font-weight: 500; margin: 0;">
+                                <span t-field="doc.name"/>
+                            </h1>
+                        </div>
+                        <table class="table table-borderless"
+                               style="width: 100%; margin-bottom: 25px; font-size: 14px; border-collapse: collapse;">
+                            <tbody>
+                                <tr>
+                                    <t t-if="doc.presenter_id">
+                                        <td style="width: 25%; padding: 8px 0;">
+                                            <strong>Presenter</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px 0;">
+                                            <span t-field="doc.presenter_id"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td style="width: 25%; padding: 8px 0;"></td>
+                                        <td style="width: 25%; padding: 8px 0;"></td>
+                                    </t>
+                                    <t t-if="doc.next_meeting">
+                                        <td style="width: 25%; padding: 8px 0;">
+                                            <strong>Next Meeting</strong>
+                                        </td>
+                                        <td style="width: 25%; padding: 8px 0;">
+                                            <span t-field="doc.next_meeting"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td style="width: 25%; padding: 8px 0;"></td>
+                                        <td style="width: 25%; padding: 8px 0;"></td>
+                                    </t>
+                                </tr>
+                                <tr>
+                                    <t t-if="doc.start">
+                                        <td style="padding: 8px 0;">
+                                            <strong>Meeting Date</strong>
+                                        </td>
+                                        <td style="padding: 8px 0;">
+                                            <span t-field="doc.start"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td style="padding: 8px 0;"></td>
+                                        <td style="padding: 8px 0;"></td>
+                                    </t>
+                                    <t t-if="doc.location">
+                                        <td style="padding: 8px 0;">
+                                            <strong>Meeting Location</strong>
+                                        </td>
+                                        <td style="padding: 8px 0;">
+                                            <span t-field="doc.location"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td style="padding: 8px 0;"></td>
+                                        <td style="padding: 8px 0;"></td>
+                                    </t>
+                                </tr>
+                                <tr>
+                                    <t t-if="doc.user_id">
+                                        <td style="padding: 8px 0;">
+                                            <strong>Meeting Called by</strong>
+                                        </td>
+                                        <td style="padding: 8px 0;">
+                                            <span t-field="doc.user_id"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td style="padding: 8px 0;"></td>
+                                        <td style="padding: 8px 0;"></td>
+                                    </t>
+                                    <t t-if="doc.facilitator_id">
+                                        <td style="padding: 8px 0;">
+                                            <strong>Facilitator</strong>
+                                        </td>
+                                        <td style="padding: 8px 0;">
+                                            <span t-field="doc.facilitator_id"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td style="padding: 8px 0;"></td>
+                                        <td style="padding: 8px 0;"></td>
+                                    </t>
+                                </tr>
+                                <tr t-if="doc.note_taker_id or doc.timekeeper_id">
+                                    <t t-if="doc.note_taker_id">
+                                        <td style="padding: 8px 0;">
+                                            <strong>Note Taker</strong>
+                                        </td>
+                                        <td style="padding: 8px 0;">
+                                            <span t-field="doc.note_taker_id"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td style="padding: 8px 0;"></td>
+                                        <td style="padding: 8px 0;"></td>
+                                    </t>
+                                    <t t-if="doc.timekeeper_id">
+                                        <td style="padding: 8px 0;">
+                                            <strong>TimeKeeper</strong>
+                                        </td>
+                                        <td style="padding: 8px 0;">
+                                            <span t-field="doc.timekeeper_id"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td style="padding: 8px 0;"></td>
+                                        <td style="padding: 8px 0;"></td>
+                                    </t>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div t-if="doc.agenda_topics" style="margin-bottom: 20px;">
+                            <strong style="font-size: 15px;">Agenda Topic</strong>
+                            <div style="margin-top: 10px;">
+                                <t t-raw="doc.agenda_topics"/>
+                            </div>
+                        </div>
+                        <div t-if="doc.description" style="margin-bottom: 20px;">
+                            <strong style="font-size: 15px;">Description</strong>
+                            <div style="margin-top: 10px;">
+                                <t t-out="doc.description"/>
+                            </div>
+                        </div>
+                        <div t-if="doc.action_items" style="margin-bottom: 20px;">
+                            <strong style="font-size: 15px;">Action Items</strong>
+                            <div style="margin-top: 10px;">
+                                <t t-raw="doc.action_items"/>
+                            </div>
+                        </div>
+                        <div t-if="doc.conclusion" style="margin-bottom: 20px;">
+                            <strong style="font-size: 15px;">Conclusion</strong>
+                            <div style="margin-top: 10px;">
+                                <t t-raw="doc.conclusion"/>
+                            </div>
+                        </div>
+                        <div t-if="doc.partner_ids" style="margin-top: 25px;">
+                            <strong style="font-size: 15px;">Meeting Attendees</strong>
+                            <div style="margin-top: 10px;">
+                                <t t-foreach="doc.partner_ids" t-as="partner">
+                                    <span t-field="partner.name"/>
+                                    <t t-if="not partner_last">,</t>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
