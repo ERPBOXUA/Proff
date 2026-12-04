@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WhatsApp Task Bot',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'summary': 'Manage projects, tasks, subtasks and checklists from WhatsApp '
                '(Meta WhatsApp Cloud API) with reminders and statuses',
     'description': """

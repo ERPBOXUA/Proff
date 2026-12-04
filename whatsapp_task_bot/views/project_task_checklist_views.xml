@@ -40,7 +40,7 @@
                 <filter name="open" string="Open" domain="[('state', 'in', ('todo', 'in_progress'))]"/>
                 <filter name="with_reminder" string="Pending reminder"
                         domain="[('reminder_datetime', '!=', False), ('reminder_sent', '=', False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
                     <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
                     <filter name="group_task" string="Task" context="{'group_by': 'task_id'}"/>

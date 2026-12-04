@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:07+0000\n"
-"PO-Revision-Date: 2026-12-04 12:07+0000\n"
+"POT-Creation-Date: 2026-12-04 12:13+0000\n"
+"PO-Revision-Date: 2026-12-04 12:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -237,7 +237,12 @@ msgid "Direction"
 msgstr ""
 
 #. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task__display_name
 #: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__display_name
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_users__display_name
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_api__display_name
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_bot__display_name
 #: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__display_name
 #: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__display_name
 msgid "Display Name"
@@ -278,12 +283,6 @@ msgid "Graph API version"
 msgstr ""
 
 #. module: whatsapp_task_bot
-#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_search
-#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_search
-msgid "Group By"
-msgstr ""
-
-#. module: whatsapp_task_bot
 #. odoo-python
 #: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
 msgid "Hello, %s! 👋"
@@ -296,7 +295,12 @@ msgid "I only understand text messages and buttons. Send \"menu\"."
 msgstr ""
 
 #. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task__id
 #: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__id
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__id
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_users__id
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_api__id
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_bot__id
 #: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__id
 #: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__id
 msgid "ID"
@@ -883,6 +887,20 @@ msgstr ""
 #. odoo-python
 #: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
 msgid "Unknown status."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,help:whatsapp_task_bot.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"            #tags Set tags on the task\n"
+"            @user Assign the task to a user\n"
+"            ! Set the task a medium priority\n"
+"            !! Set the task a high priority\n"
+"            !!! Set the task a urgent priority\n"
+"\n"
+"            Make sure to use the right format and order e.g. Improve the configuration screen #feature #v16 @Mitchell !"
 msgstr ""
 
 #. module: whatsapp_task_bot

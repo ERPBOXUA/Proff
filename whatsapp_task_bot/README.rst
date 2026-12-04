@@ -2,7 +2,7 @@
 WhatsApp Task Bot
 =================
 
-Модуль Odoo 18 для управления проектами и задачами из WhatsApp через
+Модуль Odoo 19 (Community) для управления проектами и задачами из WhatsApp через
 **Meta WhatsApp Cloud API**.
 
 Возможности

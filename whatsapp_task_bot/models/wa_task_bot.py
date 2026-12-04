@@ -113,7 +113,8 @@ def _text(body):
 
 
 def _buttons(body, buttons):
-    return {'type': 'buttons', 'body': body, 'buttons': buttons}
+    """buttons: {reply_id: title} (a dict keeps the translation extractor happy)"""
+    return {'type': 'buttons', 'body': body, 'buttons': list(buttons.items())}
 
 
 def _list(body, button, section, rows):
@@ -438,7 +439,7 @@ class WaTaskBot(models.AbstractModel):
         _ = self.env._
         if not tasks:
             return [_buttons(body + '\n\n' + _('No open tasks.'),
-                             [('projects', _('📁 Projects')), ('menu', _('🏠 Menu'))])]
+                             {'projects': _('📁 Projects'), 'menu': _('🏠 Menu')})]
         lines = [body, '']
         lines += ['#%s %s' % (t.id, t.name) for t in tasks]
         if total > len(tasks):
@@ -474,10 +475,10 @@ class WaTaskBot(models.AbstractModel):
             lines += [item._wa_line(i) for i, item in enumerate(items, 1)]
         body = '\n'.join(lines)
         if task.state in CLOSED_TASK_STATES:
-            buttons = [('stages', _('📊 Stages')), ('status', _('🔁 Status')), ('back', _('⬅️ Back'))]
+            buttons = {'stages': _('📊 Stages'), 'status': _('🔁 Status'), 'back': _('⬅️ Back')}
         else:
-            buttons = [('task_done:%s' % task.id, _('✅ Done')), ('stages', _('📊 Stages')),
-                       ('status', _('🔁 Status'))]
+            buttons = {'task_done:%s' % task.id: _('✅ Done'), 'stages': _('📊 Stages'),
+                       'status': _('🔁 Status')}
         hint = _('Commands: check <text>, done <no.>, subtask <name>, deadline <date>, remind <date>.')
         if len(body) + len(hint) + 2 > 1000:
             return [_text(body), _buttons(hint, buttons)]
@@ -512,8 +513,8 @@ class WaTaskBot(models.AbstractModel):
         if session.task_id:
             lines.append(_('Current task: #%(id)s %(name)s', id=session.task_id.id, name=session.task_id.name))
         lines.append('\n' + _('Choose an action or send "help".'))
-        return [_buttons('\n'.join(lines), [
-            ('projects', _('📁 Projects')), ('tasks', _('📋 My tasks')), ('help', _('❓ Commands'))])]
+        return [_buttons('\n'.join(lines), {
+            'projects': _('📁 Projects'), 'tasks': _('📋 My tasks'), 'help': _('❓ Commands')})]
 
     def _cmd_help(self, session, arg):
         return [_text(self.env._(HELP_TEXT))]

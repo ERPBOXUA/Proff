@@ -22,10 +22,10 @@ class ResUsers(models.Model):
         string='WhatsApp notifications', default=True,
         help='Send task notifications and reminders to this user in WhatsApp.')
 
-    _sql_constraints = [
-        ('wa_task_phone_uniq', 'unique(wa_task_phone_normalized)',
-         'This WhatsApp number is already linked to another user.'),
-    ]
+    _wa_task_phone_uniq = models.Constraint(
+        'UNIQUE(wa_task_phone_normalized)',
+        'This WhatsApp number is already linked to another user.',
+    )
 
     @api.depends('wa_task_phone')
     def _compute_wa_task_phone_normalized(self):

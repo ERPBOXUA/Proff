@@ -69,7 +69,7 @@
                 <filter name="outgoing" string="Outgoing" domain="[('direction', '=', 'out')]"/>
                 <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
                 <filter name="queued" string="Queued" domain="[('state', '=', 'queued')]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
                     <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
                 </group>

@@ -16,9 +16,10 @@ class WaTaskSession(models.Model):
     task_id = fields.Many2one('project.task', ondelete='set null')
     last_inbound = fields.Datetime(string='Last message from user')
 
-    _sql_constraints = [
-        ('user_uniq', 'unique(user_id)', 'Only one WhatsApp session per user.'),
-    ]
+    _user_uniq = models.Constraint(
+        'UNIQUE(user_id)',
+        'Only one WhatsApp session per user.',
+    )
 
     def _get_for_user(self, user):
         session = self.sudo().search([('user_id', '=', user.id)], limit=1)
