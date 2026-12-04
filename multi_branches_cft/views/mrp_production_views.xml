@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_operating_branch" model="ir.ui.view">
+        <field name="name">mrp.production.form.operating.branch</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch" options="{'no_create': True}" readonly="state in ['cancel', 'done']"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_production_tree_operating_branch" model="ir.ui.view">
+        <field name="name">mrp.production.list.operating.branch</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_filter_operating_branch" model="ir.ui.view">
+        <field name="name">mrp.production.search.operating.branch</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch"/>
+                <filter name="groupby_operating_branch" string="Branch" groups="multi_branches_cft.group_multi_branch"
+                        context="{'group_by': 'operating_branch_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

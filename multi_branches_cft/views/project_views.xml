@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edit_project_operating_branch" model="ir.ui.view">
+        <field name="name">project.project.form.operating.branch</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_operating_branch" model="ir.ui.view">
+        <field name="name">project.project.list.operating.branch</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_project_filter_operating_branch" model="ir.ui.view">
+        <field name="name">project.project.search.operating.branch</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_project_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch"/>
+                <filter name="groupby_operating_branch" string="Branch" groups="multi_branches_cft.group_multi_branch"
+                        context="{'group_by': 'operating_branch_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_form2_operating_branch" model="ir.ui.view">
+        <field name="name">project.task.form.operating.branch</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_tree2_operating_branch" model="ir.ui.view">
+        <field name="name">project.task.list.operating.branch</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_search_form_operating_branch" model="ir.ui.view">
+        <field name="name">project.task.search.operating.branch</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch"/>
+                <filter name="groupby_operating_branch" string="Branch" groups="multi_branches_cft.group_multi_branch"
+                        context="{'group_by': 'operating_branch_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

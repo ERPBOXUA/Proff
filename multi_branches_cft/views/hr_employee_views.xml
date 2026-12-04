@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_operating_branch" model="ir.ui.view">
+        <field name="name">hr.employee.form.operating.branch</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_tree_operating_branch" model="ir.ui.view">
+        <field name="name">hr.employee.list.operating.branch</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_filter_operating_branch" model="ir.ui.view">
+        <field name="name">hr.employee.search.operating.branch</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch"/>
+                <filter name="groupby_operating_branch" string="Branch" groups="multi_branches_cft.group_multi_branch"
+                        context="{'group_by': 'operating_branch_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

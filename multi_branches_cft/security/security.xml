@@ -1,92 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data noupdate="1">    
-        <record id="group_multi_branch" model="res.groups">
-            <field name="name">Multi Operating Branch</field>
-        </record>
-    </data>
-
-    <record id="rule_picking_operating_branch" model="ir.rule">
-        <field name="name">Picking Operating Branch</field>
-        <field name="model_id" ref="model_stock_picking"/>
-        <field name="global" eval="True"/>
-        <field name="domain_force">[
-            '|', '|',
-            ('operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),
-            ('operating_branch_id', '=', False),
-            ('create_uid', '=', user.id)
-        ]</field>
-        <field name="groups" eval="False"/>
+    <record id="res_groups_privilege_branches" model="res.groups.privilege">
+        <field name="name">Branches</field>
+        <field name="sequence">90</field>
+        <field name="category_id" ref="base.module_category_administration"/>
     </record>
 
-    <record id="rule_sale_order_based_on_branch" model="ir.rule">
-        <field name="name">Sales Order by Operating Branch</field>
-        <field name="model_id" ref="model_sale_order"/>
-        <field name="domain_force">[
-            '|', '|', 
-            ('operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),  
-            ('operating_branch_id', '=', False), 
-            ('create_uid', '=', user.id)
-        ]</field>
-        <field name="groups" eval="False"/>
+    <!-- Technical feature group, enabled in Settings: shows branch fields everywhere -->
+    <record id="group_multi_branch" model="res.groups">
+        <field name="name">Multi Operating Branch</field>
+    </record>
+
+    <!-- Users of this group bypass the branch restriction -->
+    <record id="group_all_branches" model="res.groups">
+        <field name="name">Access All Branches</field>
+        <field name="comment">Sees the records of all branches, not only the allowed ones.</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_branches"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Branches follow the multi-company rule -->
+    <record id="rule_operating_branch_company" model="ir.rule">
+        <field name="name">Operating Branch: multi-company</field>
+        <field name="model_id" ref="model_operating_branch"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!--
+        Branch restriction. Global rules (AND-ed with every other rule) so that permissive
+        group rules of other apps (e.g. "All Orders" of Sales) cannot bypass them.
+        Not applied to portal/public users and to "Access All Branches" members.
+        Visible: records without branch, records of allowed branches, records created by the user.
+    -->
+    <record id="rule_sale_operating_branch" model="ir.rule">
+        <field name="name">Sales Orders: allowed branches</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain_force">[(1, '=', 1)] if user.share or user.has_all_branches_access else ['|', '|', ('operating_branch_id', '=', False), ('operating_branch_id', 'in', user.operating_branch_ids.ids), ('create_uid', '=', user.id)]</field>
     </record>
 
     <record id="rule_purchase_operating_branch" model="ir.rule">
-        <field name="name">Purchase Operating Branch</field>
-        <field name="model_id" ref="model_purchase_order"/>
-        <field name="global" eval="True"/>
-        <field name="domain_force">[
-            '|', '|',
-            ('operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),
-            ('operating_branch_id', '=', False),
-            ('create_uid', '=', user.id)
-        ]</field>
-        <field name="groups" eval="False"/>
+        <field name="name">Purchase Orders: allowed branches</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="domain_force">[(1, '=', 1)] if user.share or user.has_all_branches_access else ['|', '|', ('operating_branch_id', '=', False), ('operating_branch_id', 'in', user.operating_branch_ids.ids), ('create_uid', '=', user.id)]</field>
     </record>
 
-    <record id="rule_picking_branch_manager" model="ir.rule">
-        <field name="name">Picking Operating Branch</field>
-        <field name="model_id" ref="model_stock_picking"/>
-        <field name="global" eval="True"/>
-        <field name="domain_force">[(1, '=', 1)]</field>
-        <field name="groups" eval="False"/>
+    <record id="rule_account_move_operating_branch" model="ir.rule">
+        <field name="name">Journal Entries: allowed branches</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain_force">[(1, '=', 1)] if user.share or user.has_all_branches_access else ['|', '|', ('operating_branch_id', '=', False), ('operating_branch_id', 'in', user.operating_branch_ids.ids), ('create_uid', '=', user.id)]</field>
     </record>
-    
-    <record id="rule_product_product_operating_branch" model="ir.rule">
-        <field name="name">Product Product Operating Branch</field>
-        <field name="model_id" ref="product.model_product_product"/>
-        <field name="global" eval="True"/>
-        <field name="domain_force">[
-            '|', '|',
-            ('product_tmpl_id.operating_branch_id', '=', False),
-            ('product_tmpl_id.operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),
-            ('create_uid', '=', user.id)
-        ]</field>
-        <field name="groups" eval="False"/>
+
+    <record id="rule_account_move_line_operating_branch" model="ir.rule">
+        <field name="name">Journal Items: allowed branches</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="domain_force">[(1, '=', 1)] if user.share or user.has_all_branches_access else ['|', '|', ('operating_branch_id', '=', False), ('operating_branch_id', 'in', user.operating_branch_ids.ids), ('create_uid', '=', user.id)]</field>
     </record>
-    
+
+    <record id="rule_picking_operating_branch" model="ir.rule">
+        <field name="name">Transfers: allowed branches</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="domain_force">[(1, '=', 1)] if user.share or user.has_all_branches_access else ['|', '|', ('operating_branch_id', '=', False), ('operating_branch_id', 'in', user.operating_branch_ids.ids), ('create_uid', '=', user.id)]</field>
+    </record>
+
     <record id="rule_warehouse_operating_branch" model="ir.rule">
-        <field name="name">Warehouse Operating Branch</field>
-        <field name="model_id" ref="model_stock_warehouse"/>
-        <field name="global" eval="True"/>
-        <field name="domain_force">[
-            '|', '|',
-            ('operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),
-            ('operating_branch_id', '=', False),
-            ('create_uid', '=', user.id)
-        ]</field>
-        <field name="groups" eval="False"/>
+        <field name="name">Warehouses: allowed branches</field>
+        <field name="model_id" ref="stock.model_stock_warehouse"/>
+        <field name="domain_force">[(1, '=', 1)] if user.share or user.has_all_branches_access else ['|', '|', ('operating_branch_id', '=', False), ('operating_branch_id', 'in', user.operating_branch_ids.ids), ('create_uid', '=', user.id)]</field>
     </record>
 
     <record id="rule_product_template_operating_branch" model="ir.rule">
-        <field name="name">Product Template Operating Branch</field>
-        <field name="model_id" ref="model_product_template"/>
-        <field name="global" eval="True"/>
-        <field name="domain_force">[
-            '|', '|',
-            ('operating_branch_id', 'in', (user.operating_branch_ids.ids or [0])),
-            ('operating_branch_id', '=', False),
-            ('create_uid', '=', user.id)
-        ]</field>
-        <field name="groups" eval="False"/>
+        <field name="name">Products: allowed branches</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="domain_force">[(1, '=', 1)] if user.share or user.has_all_branches_access else ['|', '|', ('operating_branch_id', '=', False), ('operating_branch_id', 'in', user.operating_branch_ids.ids), ('create_uid', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_product_product_operating_branch" model="ir.rule">
+        <field name="name">Product Variants: allowed branches</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="domain_force">[(1, '=', 1)] if user.share or user.has_all_branches_access else ['|', '|', ('operating_branch_id', '=', False), ('operating_branch_id', 'in', user.operating_branch_ids.ids), ('create_uid', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_mrp_production_operating_branch" model="ir.rule">
+        <field name="name">Manufacturing Orders: allowed branches</field>
+        <field name="model_id" ref="mrp.model_mrp_production"/>
+        <field name="domain_force">[(1, '=', 1)] if user.share or user.has_all_branches_access else ['|', '|', ('operating_branch_id', '=', False), ('operating_branch_id', 'in', user.operating_branch_ids.ids), ('create_uid', '=', user.id)]</field>
     </record>
 </odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="multi_branches_cft.OperatingBranchSwitcher">
+        <div class="o_operating_branch_switcher" t-if="state.branches.length">
+            <Dropdown position="'bottom-end'">
+                <button class="o-dropdown--narrow" title="Current branch">
+                    <i class="fa fa-code-fork me-1" role="img" aria-label="Branch"/>
+                    <span class="oe_topbar_name d-none d-md-inline" t-esc="currentName"/>
+                </button>
+                <t t-set-slot="content">
+                    <DropdownItem t-foreach="state.branches" t-as="branch" t-key="branch.id"
+                                  onSelected="() => this.switchBranch(branch.id)"
+                                  class="{ 'fw-bold': branch.id === state.current }">
+                        <i t-attf-class="fa fa-fw me-1 #{branch.id === state.current ? 'fa-check' : ''}"/>
+                        <t t-esc="branch.name"/>
+                    </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+</templates>

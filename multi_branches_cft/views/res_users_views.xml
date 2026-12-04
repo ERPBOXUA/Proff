@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_operating_branch" model="ir.ui.view">
+        <field name="name">res.users.form.operating.branch</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']/group" position="after">
+                <group string="Branches" invisible="share or branches_count == 0">
+                    <field name="branches_count" invisible="1"/>
+                    <field name="operating_branch_ids" string="Allowed Branches" widget="many2many_tags"
+                           options="{'no_create': True}" context="{'all_operating_branches': True}"/>
+                    <field name="operating_branch_id" string="Current Branch" options="{'no_create': True}"
+                           domain="[('id', 'in', operating_branch_ids)]"
+                           context="{'all_operating_branches': True, 'user_preference': 0}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_users_tree_operating_branch" model="ir.ui.view">
+        <field name="name">res.users.list.operating.branch</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="operating_branch_id" groups="multi_branches_cft.group_multi_branch" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_users_search_operating_branch" model="ir.ui.view">
+        <field name="name">res.users.search.operating.branch</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="operating_branch_id"/>
+                <field name="operating_branch_ids" string="Allowed Branch"/>
+                <filter name="branch_set" string="Branch is set" domain="[('operating_branch_id', '!=', False)]"/>
+                <filter name="branch_not_set" string="Branch is not set" domain="[('operating_branch_id', '=', False)]"/>
+                <filter name="groupby_operating_branch" string="Current Branch" context="{'group_by': 'operating_branch_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

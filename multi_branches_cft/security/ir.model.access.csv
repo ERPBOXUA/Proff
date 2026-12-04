@@ -1,2 +1,4 @@
-id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
-access_operating_branch,access.operating.branch,model_operating_branch,,1,1,1,1
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_operating_branch_user,operating.branch.user,model_operating_branch,base.group_user,1,0,0,0
+access_operating_branch_portal,operating.branch.portal,model_operating_branch,base.group_portal,1,0,0,0
+access_operating_branch_erp_manager,operating.branch.erp.manager,model_operating_branch,base.group_erp_manager,1,1,1,1
