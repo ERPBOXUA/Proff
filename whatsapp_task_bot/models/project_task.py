@@ -1,16 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models
 
-TASK_STATE_LABELS_RU = {
-    '01_in_progress': 'В работе',
-    '02_changes_requested': 'Требуются изменения',
-    '03_approved': 'Одобрено',
-    '04_waiting_normal': 'Ожидание',
-    '1_done': 'Выполнено',
-    '1_canceled': 'Отменено',
-}
-
-
 class ProjectTask(models.Model):
     _inherit = 'project.task'
 
@@ -42,28 +32,43 @@ class ProjectTask(models.Model):
         return bool(self.env['ir.config_parameter'].sudo().get_param('wa_task_bot.%s' % key))
 
     def _wa_task_header(self):
+        """Task title and project; call on a record with the recipient's language."""
         self.ensure_one()
-        header = '#%s «%s»' % (self.id, self.name)
+        header = '#%s "%s"' % (self.id, self.name)
         if self.project_id:
-            header += '\nПроект: %s' % self.project_id.name
+            header += '\n' + self.env._('Project: %s', self.project_id.name)
         return header
 
-    def _wa_notify(self, users, text):
+    def _wa_notify(self, users, build_text):
+        """Queue a notification per user, built in the user's own language.
+
+        ``build_text(task, user)`` receives the task in the recipient's
+        language / timezone context.
+        """
+        self.ensure_one()
         # do not notify the author of the change about their own action
         users = (users - self.env.user).sudo()
-        if users:
-            self.env['wa.task.api'].enqueue_notification(users, text, task=self)
+        Api = self.env['wa.task.api']
+        for user in users:
+            task = self.with_context(lang=user.lang or self.env.lang, tz=user.tz)
+            Api.enqueue_notification(user, build_text(task, user), task=self)
 
     def _wa_notify_assigned(self, users):
-        for task in self:
-            lines = ['📌 Вам назначена задача %s' % task._wa_task_header()]
+        author = self.env.user.name
+
+        def build(task, user):
+            _ = task.env._
+            lines = [_('📌 A task was assigned to you: %s', task._wa_task_header())]
             if task.parent_id:
-                lines.append('Родительская задача: #%s «%s»' % (task.parent_id.id, task.parent_id.name))
+                lines.append(_('Parent task: #%(id)s "%(name)s"', id=task.parent_id.id, name=task.parent_id.name))
             if task.date_deadline:
-                lines.append('Срок: %s' % self.env['wa.task.bot']._fmt_dt(task.date_deadline, users[:1]))
-            lines.append('Назначил: %s' % self.env.user.name)
-            lines.append('\nОтветьте «задача %s», чтобы открыть задачу.' % task.id)
-            task._wa_notify(users, '\n'.join(lines))
+                lines.append(_('Deadline: %s', task.env['wa.task.bot']._fmt_dt(task.date_deadline, user)))
+            lines.append(_('Assigned by: %s', author))
+            lines.append('\n' + _('Reply "task %s" to open the task.', task.id))
+            return '\n'.join(lines)
+
+        for task in self:
+            task._wa_notify(users, build)
 
     def _wa_tracking_snapshot(self, vals):
         snapshot = {}
@@ -97,6 +102,7 @@ class ProjectTask(models.Model):
     def _wa_after_write(self, snapshot):
         notify_assign = self._wa_notify_enabled('notify_assign')
         notify_stage = self._wa_notify_enabled('notify_stage')
+        author = self.env.user.name
         for task in self:
             old = snapshot.get(task.id)
             if not old:
@@ -107,18 +113,27 @@ class ProjectTask(models.Model):
                     task._wa_notify_assigned(new_users)
             if not notify_stage:
                 continue
-            changes = []
-            if old['stage'] is not None and old['stage'] != task.stage_id:
-                changes.append('Этап: %s → %s' % (old['stage'].name or '—', task.stage_id.name or '—'))
-            if old['state'] is not None and old['state'] != task.state:
-                changes.append('Статус: %s → %s' % (
-                    TASK_STATE_LABELS_RU.get(old['state'], old['state']),
-                    TASK_STATE_LABELS_RU.get(task.state, task.state)))
-            if changes:
-                text = '🔄 Задача %s\n%s\nИзменил: %s' % (
-                    task._wa_task_header(), '\n'.join(changes), self.env.user.name)
-                recipients = task.user_ids | old['users'] if old['users'] is not None else task.user_ids
-                task._wa_notify(recipients, text)
+            stage_changed = old['stage'] is not None and old['stage'] != task.stage_id
+            state_changed = old['state'] is not None and old['state'] != task.state
+            if not (stage_changed or state_changed):
+                continue
+
+            def build(t, user, old=old, stage_changed=stage_changed, state_changed=state_changed):
+                _ = t.env._
+                Bot = t.env['wa.task.bot']
+                lines = [_('🔄 Task %s', t._wa_task_header())]
+                if stage_changed:
+                    # re-read stage names in the recipient's language
+                    old_stage = old['stage'].with_context(lang=t.env.lang)
+                    lines.append(_('Stage: %(old)s → %(new)s', old=old_stage.name or '—', new=t.stage_id.name or '—'))
+                if state_changed:
+                    lines.append(_('Status: %(old)s → %(new)s', old=Bot._task_state_label(old['state']),
+                                   new=Bot._task_state_label(t.state)))
+                lines.append(_('Changed by: %s', author))
+                return '\n'.join(lines)
+
+            recipients = task.user_ids | old['users'] if old['users'] is not None else task.user_ids
+            task._wa_notify(recipients, build)
 
     @api.model
     def _cron_wa_send_task_reminders(self):
@@ -129,17 +144,23 @@ class ProjectTask(models.Model):
             ('state', 'not in', ('1_done', '1_canceled')),
         ], limit=500)
         Api = self.env['wa.task.api']
-        Bot = self.env['wa.task.bot']
         for task in tasks:
             for user in task.user_ids:
-                lines = ['⏰ Напоминание по задаче %s' % task._wa_task_header()]
-                lines.append('Этап: %s | Статус: %s' % (
-                    task.stage_id.name or '—', TASK_STATE_LABELS_RU.get(task.state, task.state)))
-                if task.date_deadline:
-                    lines.append('Срок: %s' % Bot._fmt_dt(task.date_deadline, user))
-                if task.checklist_count:
-                    lines.append('Чек-лист: %s/%s' % (task.checklist_done_count, task.checklist_count))
-                lines.append('\nОтветьте «задача %s», чтобы открыть задачу.' % task.id)
-                Api.enqueue_notification(user, '\n'.join(lines), task=task)
+                Api.enqueue_notification(user, task._wa_reminder_text(user), task=task)
         tasks.with_context(wa_task_no_notify=True).write({'wa_reminder_sent': True})
         return True
+
+    def _wa_reminder_text(self, user):
+        task = self.with_context(lang=user.lang, tz=user.tz)
+        _ = task.env._
+        Bot = task.env['wa.task.bot']
+        lines = [_('⏰ Task reminder: %s', task._wa_task_header())]
+        lines.append(_('Stage: %(stage)s | Status: %(state)s',
+                       stage=task.stage_id.name or '—', state=Bot._task_state_label(task.state)))
+        if task.date_deadline:
+            lines.append(_('Deadline: %s', Bot._fmt_dt(task.date_deadline, user)))
+        if task.checklist_count:
+            lines.append(_('Checklist: %(done)s/%(total)s', done=task.checklist_done_count,
+                           total=task.checklist_count))
+        lines.append('\n' + _('Reply "task %s" to open the task.', task.id))
+        return '\n'.join(lines)

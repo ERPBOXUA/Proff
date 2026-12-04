@@ -8,12 +8,6 @@ CHECKLIST_STATES = [
     ('cancelled', 'Cancelled'),
 ]
 CHECKLIST_ICONS = {'todo': '⬜', 'in_progress': '🔄', 'done': '✅', 'cancelled': '❌'}
-CHECKLIST_LABELS_RU = {
-    'todo': 'К выполнению',
-    'in_progress': 'В работе',
-    'done': 'Выполнено',
-    'cancelled': 'Отменено',
-}
 
 
 class ProjectTaskChecklist(models.Model):
@@ -89,16 +83,17 @@ class ProjectTaskChecklist(models.Model):
 
     def _wa_line(self, index=None, with_reminder=True):
         self.ensure_one()
+        Bot = self.env['wa.task.bot']
         prefix = '%s. ' % index if index is not None else ''
         line = '%s%s %s' % (prefix, CHECKLIST_ICONS[self.state], self.name)
         extra = []
         if self.user_id and self.user_id != self.env.user:
             extra.append(self.user_id.name)
         if self.deadline:
-            extra.append('до %s' % self.env['wa.task.bot']._fmt_dt(self.deadline))
+            extra.append(self.env._('due %s', Bot._fmt_dt(self.deadline)))
         if with_reminder and self.reminder_datetime and not self.reminder_sent \
                 and self.state not in ('done', 'cancelled'):
-            extra.append('⏰ %s' % self.env['wa.task.bot']._fmt_dt(self.reminder_datetime))
+            extra.append('⏰ %s' % Bot._fmt_dt(self.reminder_datetime))
         if extra:
             line += ' (%s)' % ', '.join(extra)
         return line
@@ -113,14 +108,24 @@ class ProjectTaskChecklist(models.Model):
             ('state', 'not in', ('done', 'cancelled')),
         ], limit=500)
         for item in items:
-            recipients = item.user_id or item.task_id.user_ids
-            task = item.task_id
-            text = '⏰ Напоминание по чек-листу\n%s\nЗадача #%s «%s»%s\nСтатус пункта: %s\n\n' \
-                   'Ответьте «задача %s», чтобы открыть задачу.' % (
-                       item.name, task.id, task.name,
-                       ' (%s)' % task.project_id.name if task.project_id else '',
-                       CHECKLIST_LABELS_RU[item.state], task.id)
-            Api.enqueue_notification(recipients, text, task=task)
+            for user in (item.user_id or item.task_id.user_ids):
+                Api.enqueue_notification(user, item._wa_reminder_text(user), task=item.task_id)
         items.write({'reminder_sent': True})
         self.env['project.task']._cron_wa_send_task_reminders()
         return True
+
+    def _wa_reminder_text(self, user):
+        """Reminder text in the language of the recipient."""
+        item = self.with_context(lang=user.lang, tz=user.tz)
+        task = item.task_id
+        Bot = item.env['wa.task.bot']
+        _ = item.env._
+        lines = [_('⏰ Checklist reminder'), item.name,
+                 _('Task #%(id)s "%(name)s"', id=task.id, name=task.name)]
+        if task.project_id:
+            lines.append(_('Project: %s', task.project_id.name))
+        lines.append(_('Item status: %s', Bot._checklist_state_label(item.state)))
+        if item.deadline:
+            lines.append(_('Deadline: %s', Bot._fmt_dt(item.deadline, user)))
+        lines.append('\n' + _('Reply "task %s" to open the task.', task.id))
+        return '\n'.join(lines)

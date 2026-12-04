@@ -1,0 +1,1157 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* whatsapp_task_bot
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 12:07+0000\n"
+"PO-Revision-Date: 2026-12-04 12:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: uk_UA\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "%(items)s: %(state)s."
+msgstr "%(items)s: %(state)s."
+
+#. module: whatsapp_task_bot
+msgid "A WhatsApp reminder is sent to the assignees at this time."
+msgstr "У цей час виконавцям надсилається нагадування у WhatsApp."
+
+#. module: whatsapp_task_bot
+msgid "A WhatsApp reminder is sent to the responsible user at this time."
+msgstr "У цей час відповідальному надсилається нагадування у WhatsApp."
+
+#. module: whatsapp_task_bot
+msgid "Access Token"
+msgstr "Токен доступу"
+
+#. module: whatsapp_task_bot
+msgid "App Secret"
+msgstr "Секрет застосунку (App Secret)"
+
+#. module: whatsapp_task_bot
+msgid "Approved WhatsApp template with exactly one body variable {{1}}. It is used for notifications and reminders when the user has not written to the bot during the last 24 hours (Meta customer service window)."
+msgstr "Затверджений шаблон WhatsApp з однією змінною {{1}} у тексті. Використовується для сповіщень і нагадувань, якщо користувач не писав боту протягом останніх 24 годин (вікно обслуговування Meta)."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#, python-format
+msgid "Assigned by: %s"
+msgstr "Призначив: %s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Assignees: %s"
+msgstr "Виконавці: %s"
+
+#. module: whatsapp_task_bot
+msgid "Attempts"
+msgstr "Спроби"
+
+#. module: whatsapp_task_bot
+msgid "Body"
+msgstr "Текст"
+
+#. module: whatsapp_task_bot
+msgid "Callback URL and verify token to enter in Meta → WhatsApp → Configuration. Subscribe to the 'messages' field."
+msgstr "Callback URL і токен перевірки для Meta → WhatsApp → Configuration. Підпишіться на поле 'messages'."
+
+#. module: whatsapp_task_bot
+msgid "Cancelled"
+msgstr "Скасовано"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Cannot read the date \"%s\". Examples: tomorrow 10:00, 25.12 14:30, 2026-12-25, in 2h."
+msgstr "Не вдалося розпізнати дату «%s». Приклади: завтра 10:00, 25.12 14:30, 2026-12-25, через 2год."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Change: \"status done | in progress | changes | approved | cancel\"."
+msgstr "Змінити: «статус виконано | в роботі | зміни | схвалено | скасовано»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#, python-format
+msgid "Changed by: %s"
+msgstr "Змінив: %s"
+
+#. module: whatsapp_task_bot
+msgid "Checklist"
+msgstr "Чек-лист"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Checklist (%(done)s/%(total)s, %(percent)s%%):"
+msgstr "Чек-лист (%(done)s/%(total)s, %(percent)s%%):"
+
+#. module: whatsapp_task_bot
+msgid "Checklist Count"
+msgstr "Кількість пунктів"
+
+#. module: whatsapp_task_bot
+msgid "Checklist Done Count"
+msgstr "Виконано пунктів"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Checklist item not found."
+msgstr "Пункт чек-листа не знайдено."
+
+#. module: whatsapp_task_bot
+msgid "Checklist progress"
+msgstr "Прогрес чек-листа"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#, python-format
+msgid "Checklist: %(done)s/%(total)s"
+msgstr "Чек-лист: %(done)s/%(total)s"
+
+#. module: whatsapp_task_bot
+msgid "Checklists"
+msgstr "Чек-листи"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Choose an action or send \"help\"."
+msgstr "Оберіть дію або напишіть «допомога»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Commands: check <text>, done <no.>, subtask <name>, deadline <date>, remind <date>."
+msgstr "Команди: пункт <текст>, виконано <№>, підзадача <назва>, термін <дата>, нагадати <дата>."
+
+#. module: whatsapp_task_bot
+msgid "Config Settings"
+msgstr "Налаштування конфігурації"
+
+#. module: whatsapp_task_bot
+msgid "Created by"
+msgstr "Створено"
+
+#. module: whatsapp_task_bot
+msgid "Created on"
+msgstr "Створено"
+
+#. module: whatsapp_task_bot
+msgid "Credentials of the WhatsApp Business phone number (Meta for Developers → WhatsApp → API Setup)"
+msgstr "Облікові дані номера WhatsApp Business (Meta for Developers → WhatsApp → API Setup)"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Current"
+msgstr "Поточний"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Current project: %s"
+msgstr "Поточний проект: %s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Current task: #%(id)s %(name)s"
+msgstr "Поточне завдання: #%(id)s %(name)s"
+
+#. module: whatsapp_task_bot
+msgid "Date"
+msgstr "Дата"
+
+#. module: whatsapp_task_bot
+msgid "Deadline"
+msgstr "Термін"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Deadline: %s"
+msgstr "Термін: %s"
+
+#. module: whatsapp_task_bot
+msgid "Delivered"
+msgstr "Доставлено"
+
+#. module: whatsapp_task_bot
+msgid "Direction"
+msgstr "Напрямок"
+
+#. module: whatsapp_task_bot
+msgid "Display Name"
+msgstr "Назва для відображення"
+
+#. module: whatsapp_task_bot
+msgid "Done"
+msgstr "Виконано"
+
+#. module: whatsapp_task_bot
+msgid "Done Date"
+msgstr "Дата виконання"
+
+#. module: whatsapp_task_bot
+msgid "Done by"
+msgstr "Виконав"
+
+#. module: whatsapp_task_bot
+msgid "Error"
+msgstr "Помилка"
+
+#. module: whatsapp_task_bot
+msgid "Failed"
+msgstr "Помилка"
+
+#. module: whatsapp_task_bot
+msgid "Graph API version"
+msgstr "Версія Graph API"
+
+#. module: whatsapp_task_bot
+msgid "Group By"
+msgstr "Групувати за"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Hello, %s! 👋"
+msgstr "Вітаю, %s! 👋"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "I only understand text messages and buttons. Send \"menu\"."
+msgstr "Я розумію лише текстові повідомлення та кнопки. Напишіть «меню»."
+
+#. module: whatsapp_task_bot
+msgid "ID"
+msgstr "ID"
+
+#. module: whatsapp_task_bot
+msgid "In Progress"
+msgstr "В роботі"
+
+#. module: whatsapp_task_bot
+msgid "Incoming"
+msgstr "Вхідні"
+
+#. module: whatsapp_task_bot
+msgid "Interactive"
+msgstr "Інтерактивне"
+
+#. module: whatsapp_task_bot
+msgid "International format, e.g. +380 67 123 45 67. Messages from this number are processed by the WhatsApp task bot on behalf of this user."
+msgstr "Міжнародний формат, напр. +380 67 123 45 67. Повідомлення з цього номера обробляє WhatsApp-бот завдань від імені цього користувача."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Invalid time: %s"
+msgstr "Неправильний час: %s"
+
+#. module: whatsapp_task_bot
+msgid "Is Overdue"
+msgstr "Прострочено"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py
+#, python-format
+msgid "Item status: %s"
+msgstr "Статус пункту: %s"
+
+#. module: whatsapp_task_bot
+msgid "Last Updated by"
+msgstr "Востаннє оновив"
+
+#. module: whatsapp_task_bot
+msgid "Last Updated on"
+msgstr "Останнє оновлення"
+
+#. module: whatsapp_task_bot
+msgid "Last message from user"
+msgstr "Останнє повідомлення користувача"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Mark as done"
+msgstr "Позначити виконаним"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Mark done"
+msgstr "Позначити"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Mark: \"done 1 2\", status: \"progress 3\", reminder: \"remind 1 tomorrow 10:00\"."
+msgstr "Позначити: «виконано 1 2», статус: «в роботі 3», нагадування: «нагадати 1 завтра 10:00»."
+
+#. module: whatsapp_task_bot
+msgid "Message Type"
+msgstr "Тип повідомлення"
+
+#. module: whatsapp_task_bot
+msgid "Messages from this number are handled by the WhatsApp task bot on behalf of this user."
+msgstr "Повідомлення з цього номера обробляє WhatsApp-бот завдань від імені цього користувача."
+
+#. module: whatsapp_task_bot
+msgid "Meta WhatsApp Cloud API"
+msgstr "Meta WhatsApp Cloud API"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Move: \"stage <number>\"."
+msgstr "Перевести: «етап <номер>»."
+
+#. module: whatsapp_task_bot
+msgid "My items"
+msgstr "Мої пункти"
+
+#. module: whatsapp_task_bot
+msgid "Name"
+msgstr "Назва"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "No open tasks."
+msgstr "Відкритих завдань немає."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "No projects available."
+msgstr "Немає доступних проектів."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "No. %(id)s · tasks: %(count)s"
+msgstr "№%(id)s · завдань: %(count)s"
+
+#. module: whatsapp_task_bot
+msgid "Notification"
+msgstr "Сповіщення"
+
+#. module: whatsapp_task_bot
+msgid "Notification template"
+msgstr "Шаблон сповіщень"
+
+#. module: whatsapp_task_bot
+msgid "Notifications"
+msgstr "Сповіщення"
+
+#. module: whatsapp_task_bot
+msgid "Notify assignees in WhatsApp. Outside the 24h window an approved template with one {{1}} variable is required."
+msgstr "Сповіщати виконавців у WhatsApp. Поза 24-годинним вікном потрібен затверджений шаблон з однією змінною {{1}}."
+
+#. module: whatsapp_task_bot
+msgid "Notify on assignment"
+msgstr "Сповіщати про призначення"
+
+#. module: whatsapp_task_bot
+msgid "Notify on stage / status change"
+msgstr "Сповіщати про зміну етапу / статусу"
+
+#. module: whatsapp_task_bot
+msgid "Only one WhatsApp session per user."
+msgstr "Лише одна сесія WhatsApp на користувача."
+
+#. module: whatsapp_task_bot
+msgid "Open"
+msgstr "Відкриті"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Open a task first: \"task <number>\" or \"tasks\"."
+msgstr "Спочатку відкрийте завдання: «завдання <номер>» або «мої завдання»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Open items"
+msgstr "Невиконані"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid ""
+"Open tasks: %s\n"
+"Create a task: \"new <name>\"."
+msgstr ""
+"Відкритих завдань: %s\n"
+"Створити завдання: «нове <назва>»."
+
+#. module: whatsapp_task_bot
+msgid "Other"
+msgstr "Інше"
+
+#. module: whatsapp_task_bot
+msgid "Outgoing"
+msgstr "Вихідні"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#, python-format
+msgid "Parent task: #%(id)s \"%(name)s\""
+msgstr "Батьківське завдання: #%(id)s «%(name)s»"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Parent task: #%(id)s %(name)s"
+msgstr "Батьківське завдання: #%(id)s %(name)s"
+
+#. module: whatsapp_task_bot
+msgid "Payload"
+msgstr "Дані (JSON)"
+
+#. module: whatsapp_task_bot
+msgid "Pending reminder"
+msgstr "Очікує нагадування"
+
+#. module: whatsapp_task_bot
+msgid "Phone"
+msgstr "Телефон"
+
+#. module: whatsapp_task_bot
+msgid "Phone Number ID"
+msgstr "Phone Number ID"
+
+#. module: whatsapp_task_bot
+msgid "Project"
+msgstr "Проект"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Project #%s not found."
+msgstr "Проект №%s не знайдено."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Project: %s"
+msgstr "Проект: %s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Projects"
+msgstr "Проекти"
+
+#. module: whatsapp_task_bot
+msgid "Queued"
+msgstr "У черзі"
+
+#. module: whatsapp_task_bot
+msgid "Raw JSON sent to / received from WhatsApp."
+msgstr "Сирий JSON, надісланий у / отриманий з WhatsApp."
+
+#. module: whatsapp_task_bot
+msgid "Read"
+msgstr "Прочитано"
+
+#. module: whatsapp_task_bot
+msgid "Received"
+msgstr "Отримано"
+
+#. module: whatsapp_task_bot
+msgid "Reminder"
+msgstr "Нагадування"
+
+#. module: whatsapp_task_bot
+msgid "Reminder Sent"
+msgstr "Нагадування надіслано"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py
+#, python-format
+msgid "Reply \"task %s\" to open the task."
+msgstr "Напишіть «завдання %s», щоб відкрити завдання."
+
+#. module: whatsapp_task_bot
+msgid "Reset"
+msgstr "Скинути"
+
+#. module: whatsapp_task_bot
+msgid "Responsible"
+msgstr "Відповідальний"
+
+#. module: whatsapp_task_bot
+msgid "Retry"
+msgstr "Повторити"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Select a project first: \"projects\"."
+msgstr "Спочатку оберіть проект: «проекти»."
+
+#. module: whatsapp_task_bot
+msgid "Send task notifications and reminders to this user in WhatsApp."
+msgstr "Надсилати цьому користувачу сповіщення та нагадування про завдання у WhatsApp."
+
+#. module: whatsapp_task_bot
+msgid "Sent"
+msgstr "Надіслано"
+
+#. module: whatsapp_task_bot
+msgid "Sequence"
+msgstr "Послідовність"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Specify a date, for example: tomorrow 10:00, 25.12 14:30, in 2h."
+msgstr "Вкажіть дату, наприклад: завтра 10:00, 25.12 14:30, через 2год."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Specify a name: \"new Prepare the contract\"."
+msgstr "Вкажіть назву: «нове Підготувати договір»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Specify a name: \"subtask Approve the estimate\"."
+msgstr "Вкажіть назву: «підзадача Погодити кошторис»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Specify the checklist item number, for example: done 2"
+msgstr "Вкажіть номер пункту чек-листа, наприклад: виконано 2"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Specify the deadline: \"deadline 25.12 18:00\"."
+msgstr "Вкажіть термін: «термін 25.12 18:00»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Specify the item text: \"check Call the customer\"."
+msgstr "Вкажіть текст пункту: «пункт Зателефонувати клієнту»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Specify the project number, for example: project 5"
+msgstr "Вкажіть номер проекту, наприклад: проект 5"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Specify the task number, for example: task 5"
+msgstr "Вкажіть номер завдання, наприклад: завдання 5"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Specify the text: \"comment The customer confirmed\"."
+msgstr "Вкажіть текст: «коментар Клієнт підтвердив»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Stage \"%s\" not found. List: \"stages\"."
+msgstr "Етап «%s» не знайдено. Список: «етапи»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#, python-format
+msgid "Stage: %(old)s → %(new)s"
+msgstr "Етап: %(old)s → %(new)s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Stage: %(stage)s | Status: %(state)s"
+msgstr "Етап: %(stage)s | Статус: %(state)s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Stages"
+msgstr "Етапи"
+
+#. module: whatsapp_task_bot
+msgid "Start"
+msgstr "Почати"
+
+#. module: whatsapp_task_bot
+msgid "State"
+msgstr "Статус"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Status"
+msgstr "Статус"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#, python-format
+msgid "Status: %(old)s → %(new)s"
+msgstr "Статус: %(old)s → %(new)s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Statuses"
+msgstr "Статуси"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Subtasks (%s):"
+msgstr "Підзадачі (%s):"
+
+#. module: whatsapp_task_bot
+msgid "Task"
+msgstr "Завдання"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py
+#, python-format
+msgid "Task #%(id)s \"%(name)s\""
+msgstr "Завдання #%(id)s «%(name)s»"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid ""
+"Task #%s has no subtasks.\n"
+"Create one: \"subtask <name>\"."
+msgstr ""
+"Завдання #%s не має підзадач.\n"
+"Створити: «підзадача <назва>»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Task #%s not found."
+msgstr "Завдання #%s не знайдено."
+
+#. module: whatsapp_task_bot
+msgid "Task checklist item"
+msgstr "Пункт чек-листа завдання"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Tasks"
+msgstr "Завдання"
+
+#. module: whatsapp_task_bot
+msgid "Template"
+msgstr "Шаблон"
+
+#. module: whatsapp_task_bot
+msgid "Template language"
+msgstr "Мова шаблону"
+
+#. module: whatsapp_task_bot
+msgid "Text"
+msgstr "Текст"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "The checklist is empty. Add an item: \"check <text>\"."
+msgstr "Чек-лист порожній. Додайте пункт: «пункт <текст>»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid ""
+"The checklist of task #%s is empty.\n"
+"Add an item: \"check <text>\" or \"+ <text>\"."
+msgstr ""
+"Чек-лист завдання #%s порожній.\n"
+"Додайте пункт: «пункт <текст>» або «+ <текст>»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "The project has no stages."
+msgstr "У проекті немає етапів."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "The task has no project: stages are not available."
+msgstr "Завдання без проекту: етапи недоступні."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "There is no item %(index)s. The checklist has %(count)s item(s)."
+msgstr "Немає пункту №%(index)s. У чек-листі пунктів: %(count)s."
+
+#. module: whatsapp_task_bot
+msgid "This WhatsApp number is already linked to another user."
+msgstr "Цей номер WhatsApp вже прив’язаний до іншого користувача."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "This WhatsApp number is not linked to an Odoo user. Ask your administrator to set the number in your user form (\"WhatsApp\" tab)."
+msgstr "Цей номер WhatsApp не прив’язаний до користувача Odoo. Попросіть адміністратора вказати номер у картці користувача (вкладка «WhatsApp»)."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "This stage does not belong to the task project."
+msgstr "Цей етап не належить до проекту завдання."
+
+#. module: whatsapp_task_bot
+msgid "To Do"
+msgstr "До виконання"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Unknown command \"%(text)s\". Send \"help\" for the list of commands or \"menu\"."
+msgstr "Невідома команда «%(text)s». Напишіть «допомога» для списку команд або «меню»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "Unknown status \"%s\". Available: done, in progress, changes, approved, cancel."
+msgstr "Невідомий статус «%s». Доступні: виконано, в роботі, зміни, схвалено, скасовано."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "Unknown status."
+msgstr "Невідомий статус."
+
+#. module: whatsapp_task_bot
+msgid "User"
+msgstr "Користувач"
+
+#. module: whatsapp_task_bot
+msgid "Wa Reminder Sent"
+msgstr "Нагадування WhatsApp надіслано"
+
+#. module: whatsapp_task_bot
+msgid "Wa Task Phone Normalized"
+msgstr "Нормалізований номер WhatsApp"
+
+#. module: whatsapp_task_bot
+msgid "Webhook"
+msgstr "Вебхук"
+
+#. module: whatsapp_task_bot
+msgid "Webhook URL"
+msgstr "URL вебхука"
+
+#. module: whatsapp_task_bot
+msgid "Webhook Verify Token"
+msgstr "Токен перевірки вебхука"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp Cloud API client"
+msgstr "Клієнт WhatsApp Cloud API"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp Messages"
+msgstr "Повідомлення WhatsApp"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp Task Bot"
+msgstr "WhatsApp-бот завдань"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp Task Bot: checklist and task reminders"
+msgstr "WhatsApp-бот завдань: нагадування по чек-листах і завданнях"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp Task Bot: send queued messages"
+msgstr "WhatsApp-бот завдань: надсилання повідомлень з черги"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp message ID"
+msgstr "ID повідомлення WhatsApp"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp messages"
+msgstr "Повідомлення WhatsApp"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp notifications"
+msgstr "Сповіщення у WhatsApp"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp number"
+msgstr "Номер WhatsApp"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp reminder"
+msgstr "Нагадування у WhatsApp"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp task bot"
+msgstr "WhatsApp-бот завдань"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp task bot message"
+msgstr "Повідомлення WhatsApp-бота завдань"
+
+#. module: whatsapp_task_bot
+msgid "WhatsApp task bot session"
+msgstr "Сесія WhatsApp-бота завдань"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "due %s"
+msgstr "до %s"
+
+#. module: whatsapp_task_bot
+msgid "task_notification"
+msgstr "task_notification"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "… and %s more. Open a project with \"project <number>\"."
+msgstr "… та ще %s. Відкрийте проект командою «проект <номер>»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "… and %s more. Open a task with \"task <number>\"."
+msgstr "… та ще %s. Відкрийте завдання командою «завдання <номер>»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py
+msgid "⏰ Checklist reminder"
+msgstr "⏰ Нагадування по чек-листу"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "⏰ I will remind the assignees of task #%(id)s on %(when)s."
+msgstr "⏰ Нагадаю виконавцям завдання #%(id)s %(when)s."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "⏰ I will remind you about \"%(item)s\" on %(when)s."
+msgstr "⏰ Нагадаю про «%(item)s» %(when)s."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "⏰ Reminder: %s"
+msgstr "⏰ Нагадування: %s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#, python-format
+msgid "⏰ Task reminder: %s"
+msgstr "⏰ Нагадування по завданню %s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "☑️ Checklist #%(id)s %(name)s (%(done)s/%(total)s, %(percent)s%%)"
+msgstr "☑️ Чек-лист #%(id)s %(name)s (%(done)s/%(total)s, %(percent)s%%)"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "✅ Done"
+msgstr "✅ Виконано"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid ""
+"✅ Subtask #%(id)s created for #%(parent_id)s \"%(parent)s\".\n"
+"Open it: \"task %(id)s\"."
+msgstr ""
+"✅ Створено підзадачу #%(id)s для #%(parent_id)s «%(parent)s».\n"
+"Відкрити: «завдання %(id)s»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "✅ Task #%(id)s created in project \"%(project)s\"."
+msgstr "✅ Створено завдання #%(id)s у проекті «%(project)s»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "❓ Commands"
+msgstr "❓ Команди"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "⬅️ Back"
+msgstr "⬅️ Назад"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "🏠 Menu"
+msgstr "🏠 Меню"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "💬 Comment added to task #%s."
+msgstr "💬 Коментар додано до завдання #%s."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "📁 Projects"
+msgstr "📁 Проекти"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "📁 Projects (%s):"
+msgstr "📁 Проекти (%s):"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "📅 Deadline of task #%(id)s: %(when)s."
+msgstr "📅 Термін завдання #%(id)s: %(when)s."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "📊 Stages"
+msgstr "📊 Етапи"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "📊 Stages of project \"%(project)s\" (current: %(stage)s):"
+msgstr "📊 Етапи проекту «%(project)s» (поточний: %(stage)s):"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "📊 Task #%(id)s moved to stage \"%(stage)s\"."
+msgstr "📊 Завдання #%(id)s переведено на етап «%(stage)s»."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "📋 My open tasks: %s"
+msgstr "📋 Мої відкриті завдання: %s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "📋 My tasks"
+msgstr "📋 Мої завдання"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#, python-format
+msgid "📌 A task was assigned to you: %s"
+msgstr "📌 Вам призначено завдання %s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid "🔁 Status"
+msgstr "🔁 Статус"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "🔁 Status of task #%(id)s: %(state)s"
+msgstr "🔁 Статус завдання #%(id)s: %(state)s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "🔁 Status of task #%(id)s: %(state)s."
+msgstr "🔁 Статус завдання #%(id)s: %(state)s."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py
+#, python-format
+msgid "🔄 Task %s"
+msgstr "🔄 Завдання %s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "🗑 Deleted: %s"
+msgstr "🗑 Видалено: %s"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+msgid ""
+"🤖 *Task bot commands*\n"
+"\n"
+"*Navigation*\n"
+"• menu — main menu\n"
+"• projects — list of projects\n"
+"• project 5 — open project #5\n"
+"• tasks — my open tasks\n"
+"• task 12 (or #12) — open a task\n"
+"• back — to the parent task / project\n"
+"\n"
+"*Create*\n"
+"• new <name> — task in the current project\n"
+"• subtask <name> — subtask of the current task\n"
+"• subtasks — list of subtasks\n"
+"• comment <text> — comment on the task\n"
+"\n"
+"*Checklist of the current task*\n"
+"• checklist — show\n"
+"• check <text> (or + <text>) — add an item (several: separate with ;)\n"
+"• done 1 3 — mark items as done\n"
+"• progress 2 / todo 2 / cancel 2 — change item status\n"
+"• delete 2 — delete an item\n"
+"\n"
+"*Statuses and dates*\n"
+"• stages — project stages, stage 2 — move the task\n"
+"• status done | in progress | changes | approved | cancel\n"
+"• done — close the task\n"
+"• deadline 25.12 18:00 — task deadline\n"
+"• remind tomorrow 10:00 — task reminder\n"
+"• remind 2 in 3h — reminder for checklist item 2\n"
+"\n"
+"Dates: today, tomorrow, 25.12, 25.12.2026 14:30, 2026-12-25, in 30m / 2h / 3d."
+msgstr ""
+"🤖 *Команди бота завдань*\n"
+"\n"
+"*Навігація*\n"
+"• меню — головне меню\n"
+"• проекти — список проектів\n"
+"• проект 5 — відкрити проект №5\n"
+"• мої завдання — мої відкриті завдання\n"
+"• завдання 12 (або #12) — відкрити завдання\n"
+"• назад — до батьківського завдання / проекту\n"
+"\n"
+"*Створення*\n"
+"• нове <назва> — завдання в поточному проекті\n"
+"• підзадача <назва> — підзадача поточного завдання\n"
+"• підзадачі — список підзадач\n"
+"• коментар <текст> — коментар до завдання\n"
+"\n"
+"*Чек-лист поточного завдання*\n"
+"• чекліст — показати\n"
+"• пункт <текст> (або + <текст>) — додати пункт (кілька — через ;)\n"
+"• виконано 1 3 — позначити пункти виконаними\n"
+"• в роботі 2 / повернути 2 / скасувати 2 — змінити статус пункту\n"
+"• видалити 2 — видалити пункт\n"
+"\n"
+"*Статуси та терміни*\n"
+"• етапи — етапи проекту, етап 2 — перевести завдання\n"
+"• статус виконано | в роботі | зміни | схвалено | скасовано\n"
+"• виконано — закрити завдання\n"
+"• термін 25.12 18:00 — термін завдання\n"
+"• нагадати завтра 10:00 — нагадування по завданню\n"
+"• нагадати 2 через 3год — нагадування по пункту 2 чек-листа\n"
+"\n"
+"Дати: сьогодні, завтра, післязавтра, 25.12, 25.12.2026 14:30, 2026-12-25, через 30хв / 2год / 3д."
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py
+#, python-format
+msgid "🧩 Subtasks of #%(id)s %(name)s:"
+msgstr "🧩 Підзадачі #%(id)s %(name)s:"
+

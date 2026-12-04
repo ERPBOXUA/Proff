@@ -34,12 +34,19 @@ class WaTaskBotCommon(TransactionCase):
         ICP.set_param('wa_task_bot.access_token', 'token')
         ICP.set_param('wa_task_bot.app_secret', 'secret')
         ICP.set_param('wa_task_bot.verify_token', 'verify')
+        for lang in ('uk_UA', 'ru_RU'):
+            cls.env['res.lang']._activate_lang(lang)
+        cls.env['ir.module.module']._load_module_terms(
+            ['project', 'whatsapp_task_bot'], ['uk_UA', 'ru_RU'], overwrite=True)
         cls.user = new_test_user(cls.env, login='wa_bot_user', groups='project.group_project_user',
-                                 name='Bot User', tz='Europe/Kyiv')
+                                 name='Bot User', tz='Europe/Kyiv', lang='uk_UA')
         cls.user.wa_task_phone = '+380 (67) 123-45-67'
         cls.other = new_test_user(cls.env, login='wa_bot_other', groups='project.group_project_user',
-                                  name='Other User')
+                                  name='Other User', lang='ru_RU')
         cls.other.wa_task_phone = '+380501112233'
+        cls.english = new_test_user(cls.env, login='wa_bot_en', groups='project.group_project_user',
+                                    name='English User', lang='en_US')
+        cls.english.wa_task_phone = '+14155550100'
         cls.project = cls.env['project.project'].create({
             'name': 'WA Project',
             'type_ids': [(0, 0, {'name': 'New', 'sequence': 1}),
@@ -105,7 +112,7 @@ class TestWaTaskBotConversation(WaTaskBotCommon):
     def test_unknown_number(self):
         sent = self.say('меню', phone='15550000000')
         self.assertEqual(len(sent), 1)
-        self.assertIn('не привязан', self.bodies(sent))
+        self.assertIn('not linked', self.bodies(sent))
 
     def test_menu_and_projects(self):
         sent = self.say('Меню')
@@ -169,12 +176,12 @@ class TestWaTaskBotConversation(WaTaskBotCommon):
         self.assertFalse(item.exists())
 
     def test_errors_are_reported(self):
-        sent = self.say('чек без задачи')
-        self.assertIn('Сначала откройте задачу', self.bodies(sent))
+        sent = self.say('пункт без завдання')
+        self.assertIn('Спочатку відкрийте завдання', self.bodies(sent))
         sent = self.say('абракадабра')
-        self.assertIn('Не понял команду', self.bodies(sent))
-        sent = self.say('задача 999999')
-        self.assertIn('не найдена', self.bodies(sent))
+        self.assertIn('Невідома команда', self.bodies(sent))
+        sent = self.say('завдання 999999')
+        self.assertIn('не знайдено', self.bodies(sent))
 
     def test_access_rights_respected(self):
         private = self.env['project.project'].create({'name': 'Private', 'privacy_visibility': 'followers'})
@@ -199,6 +206,55 @@ class TestWaTaskBotConversation(WaTaskBotCommon):
         self.assertEqual(out.state, 'read')
         Bot._process_webhook(self._wrap(statuses=[{'id': out.wa_message_id, 'status': 'delivered'}]))
         self.assertEqual(out.state, 'read')
+
+
+@tagged('post_install', '-at_install')
+class TestWaTaskBotLanguages(WaTaskBotCommon):
+
+    def test_reply_language_follows_user(self):
+        self.assertIn('Команди бота завдань', self.bodies(self.say('допомога')))
+        self.assertIn('Команды бота задач', self.bodies(self.say('помощь', phone='380501112233')))
+        self.assertIn('Task bot commands', self.bodies(self.say('help', phone='14155550100')))
+        # commands of every language are understood whatever the user language is
+        self.assertIn('Команди бота завдань', self.bodies(self.say('help')))
+        sent = self.say('проекти')
+        self.assertEqual(sent[0]['interactive']['action']['button'], 'Проекти')
+
+    def test_ukrainian_conversation(self):
+        self.say('проект %s' % self.project.id)
+        sent = self.say('нове Підготувати кошторис')
+        self.assertIn('Створено завдання', self.bodies(sent))
+        task = self.session().task_id
+        self.say('пункт Зателефонувати; Надіслати рахунок')
+        self.assertEqual(task.checklist_count, 2)
+        sent = self.say('виконано 1')
+        self.assertEqual(task.checklist_ids[0].state, 'done')
+        self.assertIn('Виконано', self.bodies(sent))
+        sent = self.say('нагадати 2 через 3год')
+        self.assertIn('Нагадаю', self.bodies(sent))
+        self.assertTrue(task.checklist_ids[1].reminder_datetime)
+        sent = self.say('термін завтра 18:00')
+        self.assertIn('Термін завдання', self.bodies(sent))
+        self.say('статус зміни')
+        self.assertEqual(task.state, '02_changes_requested')
+
+    def test_notifications_in_recipient_language(self):
+        task = self.env['project.task'].with_user(self.other).create({
+            'name': 'Мовне', 'project_id': self.project.id,
+            'user_ids': [(4, self.user.id), (4, self.english.id)]})
+        Message = self.env['wa.task.message']
+        uk = Message.search([('user_id', '=', self.user.id), ('state', '=', 'queued')])
+        en = Message.search([('user_id', '=', self.english.id), ('state', '=', 'queued')])
+        self.assertIn('Вам призначено завдання', uk.body)
+        self.assertIn('Призначив: Other User', uk.body)
+        self.assertIn('A task was assigned to you', en.body)
+        item = self.env['project.task.checklist'].create({
+            'task_id': task.id, 'name': 'Пункт', 'user_id': self.user.id,
+            'reminder_datetime': fields.Datetime.now() - timedelta(minutes=1)})
+        self.env['project.task.checklist']._cron_send_reminders()
+        reminder = Message.search([('user_id', '=', self.user.id), ('body', 'ilike', 'Нагадування по чек-листу')])
+        self.assertEqual(len(reminder), 1)
+        self.assertTrue(item.reminder_sent)
 
 
 @tagged('post_install', '-at_install')
@@ -264,7 +320,7 @@ class TestWaTaskBotNotifications(WaTaskBotCommon):
             'name': 'Assigned', 'project_id': self.project.id, 'user_ids': [(4, self.other.id)]})
         queued = self.env['wa.task.message'].search([('state', '=', 'queued'), ('user_id', '=', self.other.id)])
         self.assertEqual(len(queued), 1)
-        self.assertIn('Вам назначена задача', queued.body)
+        self.assertIn('Вам назначена задача', queued.body)  # recipient is Russian-speaking
 
         task.with_user(self.user).write({'stage_id': self.project.type_ids[1].id})
         queued = self.env['wa.task.message'].search([('state', '=', 'queued'), ('user_id', '=', self.other.id)])

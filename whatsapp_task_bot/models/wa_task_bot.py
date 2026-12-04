@@ -3,7 +3,8 @@
 
 Every command is executed with the Odoo user linked to the sender's
 WhatsApp number (``with_user``), so the usual access rights and record
-rules of the Project app apply.
+rules of the Project app apply. Replies are translated into the language
+of that user (English source, Ukrainian and Russian translations in i18n/).
 """
 import json
 import logging
@@ -14,10 +15,9 @@ import pytz
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, MissingError, UserError, ValidationError
+from odoo.tools import LazyTranslate
 
-from .project_task import TASK_STATE_LABELS_RU
-from .project_task_checklist import CHECKLIST_LABELS_RU
-
+_lt = LazyTranslate(__name__)
 _logger = logging.getLogger(__name__)
 
 CLOSED_TASK_STATES = ('1_done', '1_canceled')
@@ -26,73 +26,86 @@ DEFAULT_TIME = time(9, 0)
 
 # Task statuses that can be set from WhatsApp (04_waiting_normal is computed)
 TASK_STATE_WORDS = {
-    '01_in_progress': ('в работе', 'в роботі', 'работа', 'progress', 'in progress'),
-    '02_changes_requested': ('изменения', 'доработка', 'зміни', 'changes'),
-    '03_approved': ('одобрено', 'утверждено', 'схвалено', 'approved'),
-    '1_done': ('готово', 'выполнено', 'сделано', 'виконано', 'done'),
-    '1_canceled': ('отменено', 'отмена', 'скасовано', 'cancel', 'canceled', 'cancelled'),
+    '01_in_progress': ('in progress', 'progress', 'в работе', 'в роботі', 'в процесі', 'работа'),
+    '02_changes_requested': ('changes', 'changes requested', 'изменения', 'доработка',
+                             'зміни', 'потрібні зміни', 'доопрацювання'),
+    '03_approved': ('approved', 'approve', 'одобрено', 'утверждено', 'схвалено', 'затверджено'),
+    '1_done': ('done', 'готово', 'выполнено', 'сделано', 'виконано', 'зроблено'),
+    '1_canceled': ('cancel', 'canceled', 'cancelled', 'отменено', 'отмена', 'скасовано', 'скасувати'),
 }
 
-HELP_TEXT = """🤖 *Команды бота задач*
+HELP_TEXT = _lt("""🤖 *Task bot commands*
 
-*Навигация*
-• меню — главное меню
-• проекты — список проектов
-• проект 5 — открыть проект №5
-• задачи — мои открытые задачи
-• задача 12 (или #12) — открыть задачу
-• назад — к родительской задаче / проекту
+*Navigation*
+• menu — main menu
+• projects — list of projects
+• project 5 — open project #5
+• tasks — my open tasks
+• task 12 (or #12) — open a task
+• back — to the parent task / project
 
-*Создание*
-• новая <название> — задача в текущем проекте
-• подзадача <название> — подзадача текущей задачи
-• подзадачи — список подзадач
-• коммент <текст> — комментарий к задаче
+*Create*
+• new <name> — task in the current project
+• subtask <name> — subtask of the current task
+• subtasks — list of subtasks
+• comment <text> — comment on the task
 
-*Чек-лист текущей задачи*
-• чеклист — показать
-• чек <текст> (или + <текст>) — добавить пункт
-• сделано 1 3 — отметить пункты выполненными
-• в работе 2 / вернуть 2 / отмена 2 — сменить статус пункта
-• удалить 2 — удалить пункт
+*Checklist of the current task*
+• checklist — show
+• check <text> (or + <text>) — add an item (several: separate with ;)
+• done 1 3 — mark items as done
+• progress 2 / todo 2 / cancel 2 — change item status
+• delete 2 — delete an item
 
-*Статусы и сроки*
-• этапы — этапы проекта, этап 2 — перевести задачу
-• статус готово | в работе | изменения | одобрено | отменено
-• готово — закрыть задачу
-• срок 25.12 18:00 — срок задачи
-• напомнить завтра 10:00 — напоминание по задаче
-• напомнить 2 через 3ч — напоминание по пункту 2 чек-листа
+*Statuses and dates*
+• stages — project stages, stage 2 — move the task
+• status done | in progress | changes | approved | cancel
+• done — close the task
+• deadline 25.12 18:00 — task deadline
+• remind tomorrow 10:00 — task reminder
+• remind 2 in 3h — reminder for checklist item 2
 
-Даты: сегодня, завтра, послезавтра, 25.12, 25.12.2026 14:30, 2026-12-25, через 30м / 2ч / 3д."""
+Dates: today, tomorrow, 25.12, 25.12.2026 14:30, 2026-12-25, in 30m / 2h / 3d.""")
 
-# (alias phrases, handler) — the longest matching phrase wins
+# (alias phrases, handler) — the longest matching phrase wins.
+# Aliases of all supported languages are always accepted.
 COMMANDS = [
-    (('меню', 'menu', 'start', 'старт', 'привет', 'hi', 'hello', 'привіт'), '_cmd_menu'),
-    (('help', 'помощь', 'допомога', 'команды', 'команди', '?'), '_cmd_help'),
-    (('проекты', 'проекти', 'projects'), '_cmd_projects'),
-    (('проект', 'project'), '_cmd_project'),
-    (('задачи', 'мои задачи', 'мої задачі', 'tasks', 'my tasks'), '_cmd_my_tasks'),
-    (('задача', 'задачу', 'завдання', 'task'), '_cmd_task'),
-    (('новая', 'новая задача', 'нова', 'нова задача', 'нове завдання', 'new', 'new task', 'создать'),
-     '_cmd_new_task'),
-    (('подзадача', 'підзадача', 'subtask', 'sub'), '_cmd_subtask'),
-    (('подзадачи', 'підзадачі', 'subtasks'), '_cmd_subtasks'),
-    (('чеклист', 'чек-лист', 'чек лист', 'checklist', 'список'), '_cmd_checklist'),
-    (('чек', 'пункт', 'check', 'add', '+'), '_cmd_check_add'),
-    (('сделано', 'выполнено', 'готово', 'done', 'виконано', 'зроблено'), '_cmd_done'),
-    (('в работе', 'в роботі', 'начать', 'progress'), '_cmd_check_progress'),
-    (('вернуть', 'todo', 'повернути'), '_cmd_check_todo'),
-    (('отмена', 'отменить', 'скасувати', 'cancel'), '_cmd_check_cancel'),
-    (('удалить', 'видалити', 'delete'), '_cmd_check_delete'),
-    (('напомнить', 'напоминание', 'нагадати', 'remind'), '_cmd_remind'),
-    (('срок', 'дедлайн', 'термін', 'deadline'), '_cmd_deadline'),
-    (('этапы', 'етапи', 'stages'), '_cmd_stages'),
-    (('этап', 'етап', 'stage'), '_cmd_stage'),
-    (('статус', 'status'), '_cmd_status'),
-    (('коммент', 'комментарий', 'коментар', 'comment'), '_cmd_comment'),
-    (('назад', 'back'), '_cmd_back'),
+    (('menu', 'start', 'hi', 'hello', 'меню', 'старт', 'привет', 'привіт'), '_cmd_menu'),
+    (('help', '?', 'commands', 'помощь', 'команды', 'допомога', 'команди'), '_cmd_help'),
+    (('projects', 'проекты', 'проекти'), '_cmd_projects'),
+    (('project', 'проект'), '_cmd_project'),
+    (('tasks', 'my tasks', 'задачи', 'мои задачи', 'задачі', 'мої задачі', 'мої завдання'), '_cmd_my_tasks'),
+    (('task', 'задача', 'задачу', 'завдання'), '_cmd_task'),
+    (('new', 'new task', 'create', 'новая', 'новая задача', 'создать',
+      'нова', 'нове', 'нова задача', 'нове завдання', 'створити'), '_cmd_new_task'),
+    (('subtask', 'sub', 'подзадача', 'підзадача'), '_cmd_subtask'),
+    (('subtasks', 'подзадачи', 'підзадачі'), '_cmd_subtasks'),
+    (('checklist', 'чеклист', 'чек-лист', 'чек лист', 'чекліст', 'чек-ліст', 'список'), '_cmd_checklist'),
+    (('check', 'add', '+', 'чек', 'пункт'), '_cmd_check_add'),
+    (('done', 'сделано', 'выполнено', 'готово', 'виконано', 'зроблено'), '_cmd_done'),
+    (('progress', 'in progress', 'в работе', 'начать', 'в роботі', 'почати'), '_cmd_check_progress'),
+    (('todo', 'вернуть', 'повернути'), '_cmd_check_todo'),
+    (('cancel', 'отмена', 'отменить', 'скасувати'), '_cmd_check_cancel'),
+    (('delete', 'удалить', 'видалити'), '_cmd_check_delete'),
+    (('remind', 'напомнить', 'напоминание', 'нагадати', 'нагадування'), '_cmd_remind'),
+    (('deadline', 'срок', 'дедлайн', 'термін', 'строк'), '_cmd_deadline'),
+    (('stages', 'этапы', 'етапи'), '_cmd_stages'),
+    (('stage', 'этап', 'етап'), '_cmd_stage'),
+    (('status', 'статус'), '_cmd_status'),
+    (('comment', 'коммент', 'комментарий', 'коментар', 'коментувати'), '_cmd_comment'),
+    (('back', 'назад'), '_cmd_back'),
 ]
+
+DATE_WORDS = {
+    0: ('today', 'сегодня', 'сьогодні'),
+    1: ('tomorrow', 'завтра'),
+    2: ('послезавтра', 'післязавтра'),
+}
+RELATIVE_RE = re.compile(
+    r'^(?:через|in)\s*(\d+)\s*'
+    r'(m|min|mins|minutes?|м|мин|минут[уы]?|хв|хвилин[уи]?'
+    r'|h|hrs?|hours?|ч|час|часа|часов|год|годин[уи]?'
+    r'|d|days?|д|дн|дня|дней|день|днів|дні)\.?$')
 
 
 def _text(body):
@@ -197,18 +210,19 @@ class WaTaskBot(models.AbstractModel):
         })
         Api = self.env['wa.task.api']
         if not user:
-            Api.send_reply(phone, _text(
-                'Этот номер WhatsApp не привязан к пользователю Odoo. '
-                'Попросите администратора указать номер в карточке пользователя '
-                '(вкладка «WhatsApp»).'))
+            unknown = self.with_context(lang=self._default_lang())
+            Api.send_reply(phone, _text(unknown.env._(
+                'This WhatsApp number is not linked to an Odoo user. Ask your administrator '
+                'to set the number in your user form ("WhatsApp" tab).')))
             return
         session = self.env['wa.task.session']._get_for_user(user)
         session.last_inbound = fields.Datetime.now()
-        if not text and not reply_id:
-            Api.send_reply(phone, _text('Я понимаю только текстовые сообщения и кнопки. Напишите «меню».'), user)
-            return
 
-        bot = self.with_user(user).with_context(tz=user.tz or 'UTC', lang=user.lang)
+        bot = self.with_user(user).with_context(tz=user.tz or 'UTC', lang=user.lang or self._default_lang())
+        if not text and not reply_id:
+            Api.send_reply(phone, _text(bot.env._(
+                'I only understand text messages and buttons. Send "menu".')), user)
+            return
         try:
             with self.env.cr.savepoint():
                 replies = bot._dispatch(session, text or '', reply_id)
@@ -217,6 +231,10 @@ class WaTaskBot(models.AbstractModel):
         task = session.task_id
         for reply in replies:
             Api.send_reply(phone, reply, user=user, task=task)
+
+    @api.model
+    def _default_lang(self):
+        return self.env.company.partner_id.lang or self.env['res.lang']._get_data(code='en_US').code or 'en_US'
 
     # ------------------------------------------------------------------
     # Dispatching
@@ -241,8 +259,9 @@ class WaTaskBot(models.AbstractModel):
             if lowered[:len(alias)] == alias:
                 arg = ' '.join(words[len(alias):]).strip()
                 return getattr(self, handler)(session, arg)
-        return [_text('Не понял команду «%s». Напишите «помощь» для списка команд или «меню».'
-                      % (text if len(text) < 60 else text[:60] + '…'))]
+        return [_text(self.env._(
+            'Unknown command "%(text)s". Send "help" for the list of commands or "menu".',
+            text=text if len(text) < 60 else text[:60] + '…'))]
 
     def _dispatch_reply_id(self, session, reply_id):
         parts = reply_id.split(':')
@@ -261,7 +280,7 @@ class WaTaskBot(models.AbstractModel):
             return self._cmd_task(session, args[0])
         if action == 'task_done' and args:
             self._open_task(session, args[0])
-            return self._cmd_status(session, 'готово')
+            return self._set_task_state(session, '1_done')
         if action == 'stage' and len(args) == 2:
             self._open_task(session, args[0])
             return self._set_stage(session, self.env['project.task.type'].browse(int(args[1])))
@@ -271,7 +290,7 @@ class WaTaskBot(models.AbstractModel):
         if action == 'ci' and len(args) == 2:
             item = self.env['project.task.checklist'].browse(int(args[0])).exists()
             if not item:
-                raise BotError('Пункт чек-листа не найден.')
+                raise BotError(self.env._('Checklist item not found.'))
             self._open_task(session, str(item.task_id.id))
             item.write({'state': args[1]})
             return self._cmd_checklist(session, '')
@@ -299,21 +318,32 @@ class WaTaskBot(models.AbstractModel):
         return local.strftime('%d.%m.%Y %H:%M')
 
     @api.model
+    def _task_state_label(self, state):
+        labels = dict(self.env['project.task']._fields['state']._description_selection(self.env))
+        return labels.get(state, state)
+
+    @api.model
+    def _checklist_state_label(self, state):
+        labels = dict(self.env['project.task.checklist']._fields['state']._description_selection(self.env))
+        return labels.get(state, state)
+
+    @api.model
     def _parse_datetime(self, text, now=None):
         """Parse a human date/time in the user's timezone; return naive UTC datetime."""
+        _ = self.env._
         tz = self._user_tz()
         now_utc = now or fields.Datetime.now()
         now_local = pytz.utc.localize(now_utc).astimezone(tz).replace(tzinfo=None)
         raw = (text or '').strip().lower()
         if not raw:
-            raise BotError('Укажите дату, например: завтра 10:00, 25.12 14:30, через 2ч.')
+            raise BotError(_('Specify a date, for example: tomorrow 10:00, 25.12 14:30, in 2h.'))
 
-        rel = re.match(r'^через\s*(\d+)\s*(м|мин|минут[уы]?|хв|хвилин[уи]?|m|min|ч|час|часа|часов|год|годин[уи]?|h|д|дн|дня|дней|день|днів|d)\.?$', raw)
+        rel = RELATIVE_RE.match(raw)
         if rel:
             amount, unit = int(rel.group(1)), rel.group(2)
-            if unit[0] in 'мхm':
+            if unit[0] in 'mмх':
                 delta = timedelta(minutes=amount)
-            elif unit[0] in 'чгh':
+            elif unit[0] in 'hчг':
                 delta = timedelta(hours=amount)
             else:
                 delta = timedelta(days=amount)
@@ -325,20 +355,16 @@ class WaTaskBot(models.AbstractModel):
         if time_match and not re.fullmatch(r'\d{1,2}\.\d{2}', raw):
             hour, minute = int(time_match.group(1)), int(time_match.group(2))
             if hour > 23 or minute > 59:
-                raise BotError('Неверное время: %s' % time_match.group(0))
+                raise BotError(_('Invalid time: %s', time_match.group(0).strip()))
             at = time(hour, minute)
             date_part = raw[:time_match.start()].strip()
 
         today = now_local.date()
-        words = {
-            '': today, 'сегодня': today, 'сьогодні': today, 'today': today,
-            'завтра': today + timedelta(days=1), 'tomorrow': today + timedelta(days=1),
-            'послезавтра': today + timedelta(days=2), 'післязавтра': today + timedelta(days=2),
-        }
-        if date_part in words:
-            day = words[date_part]
-        else:
-            day = None
+        day = today if not date_part else None
+        for offset, words in DATE_WORDS.items():
+            if date_part in words:
+                day = today + timedelta(days=offset)
+        if not day:
             iso = re.fullmatch(r'(\d{4})-(\d{1,2})-(\d{1,2})', date_part)
             dmy = re.fullmatch(r'(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?', date_part)
             try:
@@ -353,22 +379,18 @@ class WaTaskBot(models.AbstractModel):
             except ValueError:
                 day = None
             if not day:
-                raise BotError('Не понял дату «%s». Примеры: завтра 10:00, 25.12 14:30, '
-                               '2026-12-25, через 2ч.' % text.strip())
+                raise BotError(_('Cannot read the date "%s". Examples: tomorrow 10:00, '
+                                 '25.12 14:30, 2026-12-25, in 2h.', text.strip()))
         local_dt = tz.localize(datetime.combine(day, at))
         return local_dt.astimezone(pytz.utc).replace(tzinfo=None)
 
-    def _int_arg(self, arg, what):
+    def _open_task(self, session, arg):
         arg = (arg or '').strip().lstrip('#')
         if not arg.isdigit():
-            raise BotError('Укажите номер %s, например: %s 5' % (what[0], what[1]))
-        return int(arg)
-
-    def _open_task(self, session, arg):
-        task_id = self._int_arg(arg, ('задачи', 'задача'))
-        task = self.env['project.task'].browse(task_id).exists()
+            raise BotError(self.env._('Specify the task number, for example: task 5'))
+        task = self.env['project.task'].browse(int(arg)).exists()
         if not task:
-            raise BotError('Задача #%s не найдена.' % task_id)
+            raise BotError(self.env._('Task #%s not found.', arg))
         task.check_access('read')
         session.write({'task_id': task.id, 'project_id': task.project_id.id or session.project_id.id})
         return task
@@ -376,116 +398,128 @@ class WaTaskBot(models.AbstractModel):
     def _current_task(self, session):
         task = session.task_id.with_env(self.env).exists()
         if not task:
-            raise BotError('Сначала откройте задачу: «задача <номер>» или «задачи».')
+            raise BotError(self.env._('Open a task first: "task <number>" or "tasks".'))
         task.check_access('read')
         return task
 
     def _current_project(self, session):
         project = session.project_id.with_env(self.env).exists()
         if not project:
-            raise BotError('Сначала выберите проект: «проекты».')
+            raise BotError(self.env._('Select a project first: "projects".'))
         project.check_access('read')
         return project
 
     def _checklist_items(self, task, numbers_arg):
+        _ = self.env._
         items = task.checklist_ids
         if not items:
-            raise BotError('Чек-лист задачи пуст. Добавьте пункт: «чек <текст>».')
+            raise BotError(_('The checklist is empty. Add an item: "check <text>".'))
         numbers = re.findall(r'\d+', numbers_arg or '')
         if not numbers:
-            raise BotError('Укажите номер пункта чек-листа, например: сделано 2')
+            raise BotError(_('Specify the checklist item number, for example: done 2'))
         selected = self.env['project.task.checklist']
         for number in numbers:
             index = int(number)
             if not 1 <= index <= len(items):
-                raise BotError('Нет пункта №%s. В чек-листе %s пункт(ов).' % (index, len(items)))
+                raise BotError(_('There is no item %(index)s. The checklist has %(count)s item(s).',
+                                 index=index, count=len(items)))
             selected |= items[index - 1]
         return selected
 
     def _task_row(self, task):
         desc = [task.stage_id.name or '']
         if task.date_deadline:
-            desc.append('до %s' % self._fmt_dt(task.date_deadline))
+            desc.append(self.env._('due %s', self._fmt_dt(task.date_deadline)))
         if task.project_id:
             desc.append(task.project_id.name)
         return ('task:%s' % task.id, '#%s %s' % (task.id, task.name), ' · '.join(filter(None, desc)))
 
     def _tasks_reply(self, body, tasks, total):
+        _ = self.env._
         if not tasks:
-            return [_buttons(body + '\n\nОткрытых задач нет.', [('projects', '📁 Проекты'), ('menu', '🏠 Меню')])]
+            return [_buttons(body + '\n\n' + _('No open tasks.'),
+                             [('projects', _('📁 Projects')), ('menu', _('🏠 Menu'))])]
         lines = [body, '']
         lines += ['#%s %s' % (t.id, t.name) for t in tasks]
         if total > len(tasks):
-            lines.append('… и ещё %s. Откройте задачу командой «задача <номер>».' % (total - len(tasks)))
-        return [_list('\n'.join(lines), 'Задачи', 'Задачи', [self._task_row(t) for t in tasks])]
+            lines.append(_('… and %s more. Open a task with "task <number>".', total - len(tasks)))
+        return [_list('\n'.join(lines), _('Tasks'), _('Tasks'), [self._task_row(t) for t in tasks])]
 
     def _task_card(self, task):
+        _ = self.env._
         lines = ['📌 *#%s %s*' % (task.id, task.name)]
         if task.project_id:
-            lines.append('Проект: %s' % task.project_id.name)
+            lines.append(_('Project: %s', task.project_id.name))
         if task.parent_id:
-            lines.append('Родительская: #%s %s' % (task.parent_id.id, task.parent_id.name))
-        lines.append('Этап: %s | Статус: %s' % (
-            task.stage_id.name or '—', TASK_STATE_LABELS_RU.get(task.state, task.state)))
+            lines.append(_('Parent task: #%(id)s %(name)s', id=task.parent_id.id, name=task.parent_id.name))
+        lines.append(_('Stage: %(stage)s | Status: %(state)s',
+                       stage=task.stage_id.name or '—', state=self._task_state_label(task.state)))
         if task.date_deadline:
-            lines.append('Срок: %s' % self._fmt_dt(task.date_deadline))
+            lines.append(_('Deadline: %s', self._fmt_dt(task.date_deadline)))
         if task.user_ids:
-            lines.append('Исполнители: %s' % ', '.join(task.user_ids.mapped('name')))
+            lines.append(_('Assignees: %s', ', '.join(task.user_ids.mapped('name'))))
         if task.wa_reminder_datetime and not task.wa_reminder_sent:
-            lines.append('⏰ Напоминание: %s' % self._fmt_dt(task.wa_reminder_datetime))
+            lines.append(_('⏰ Reminder: %s', self._fmt_dt(task.wa_reminder_datetime)))
         subtasks = task.child_ids
         if subtasks:
-            lines.append('\n*Подзадачи (%s):*' % len(subtasks))
+            lines.append('\n*%s*' % _('Subtasks (%s):', len(subtasks)))
             for sub in subtasks[:LIST_LIMIT]:
                 mark = '✅' if sub.state in CLOSED_TASK_STATES else '▫️'
                 lines.append('%s #%s %s — %s' % (mark, sub.id, sub.name, sub.stage_id.name or ''))
         items = task.checklist_ids
         if items:
-            lines.append('\n*Чек-лист (%s/%s, %d%%):*' % (
-                task.checklist_done_count, task.checklist_count, task.checklist_progress))
+            lines.append('\n*%s*' % _('Checklist (%(done)s/%(total)s, %(percent)s%%):',
+                                       done=task.checklist_done_count, total=task.checklist_count,
+                                       percent=int(task.checklist_progress)))
             lines += [item._wa_line(i) for i, item in enumerate(items, 1)]
         body = '\n'.join(lines)
         if task.state in CLOSED_TASK_STATES:
-            buttons = [('stages', '📊 Этапы'), ('status', '🔁 Статус'), ('back', '⬅️ Назад')]
+            buttons = [('stages', _('📊 Stages')), ('status', _('🔁 Status')), ('back', _('⬅️ Back'))]
         else:
-            buttons = [('task_done:%s' % task.id, '✅ Готово'), ('stages', '📊 Этапы'), ('status', '🔁 Статус')]
-        hint = 'Команды: чек <текст>, сделано <№>, подзадача <название>, срок <дата>, напомнить <дата>.'
+            buttons = [('task_done:%s' % task.id, _('✅ Done')), ('stages', _('📊 Stages')),
+                       ('status', _('🔁 Status'))]
+        hint = _('Commands: check <text>, done <no.>, subtask <name>, deadline <date>, remind <date>.')
         if len(body) + len(hint) + 2 > 1000:
             return [_text(body), _buttons(hint, buttons)]
         return [_buttons(body + '\n\n' + hint, buttons)]
 
     def _checklist_reply(self, task):
+        _ = self.env._
         items = task.checklist_ids
         if not items:
-            return [_text('Чек-лист задачи #%s пуст.\nДобавьте пункт: «чек <текст>» или «+ <текст>».' % task.id)]
-        header = '☑️ Чек-лист #%s %s (%s/%s, %d%%)' % (
-            task.id, task.name, task.checklist_done_count, task.checklist_count, task.checklist_progress)
+            return [_text(_('The checklist of task #%s is empty.\nAdd an item: "check <text>" or "+ <text>".',
+                            task.id))]
+        header = _('☑️ Checklist #%(id)s %(name)s (%(done)s/%(total)s, %(percent)s%%)',
+                   id=task.id, name=task.name, done=task.checklist_done_count,
+                   total=task.checklist_count, percent=int(task.checklist_progress))
         lines = [header, ''] + [item._wa_line(i) for i, item in enumerate(items, 1)]
-        lines.append('\nОтметить: «сделано 1 2», статус: «в работе 3», напоминание: «напомнить 1 завтра 10:00».')
+        lines.append('\n' + _('Mark: "done 1 2", status: "progress 3", reminder: "remind 1 tomorrow 10:00".'))
         open_items = [(i, item) for i, item in enumerate(items, 1) if item.state not in ('done', 'cancelled')]
         if not open_items:
             return [_text('\n'.join(lines))]
-        rows = [('ci:%s:done' % item.id, '%s. %s' % (i, item.name), 'Отметить выполненным')
+        rows = [('ci:%s:done' % item.id, '%s. %s' % (i, item.name), _('Mark as done'))
                 for i, item in open_items[:LIST_LIMIT]]
-        return [_list('\n'.join(lines), 'Отметить', 'Невыполненные', rows)]
+        return [_list('\n'.join(lines), _('Mark done'), _('Open items'), rows)]
 
     # ------------------------------------------------------------------
     # Commands
     # ------------------------------------------------------------------
     def _cmd_menu(self, session, arg):
-        lines = ['Здравствуйте, %s! 👋' % self.env.user.name]
+        _ = self.env._
+        lines = [_('Hello, %s! 👋', self.env.user.name)]
         if session.project_id:
-            lines.append('Текущий проект: %s' % session.project_id.name)
+            lines.append(_('Current project: %s', session.project_id.name))
         if session.task_id:
-            lines.append('Текущая задача: #%s %s' % (session.task_id.id, session.task_id.name))
-        lines.append('\nВыберите действие или напишите «помощь».')
+            lines.append(_('Current task: #%(id)s %(name)s', id=session.task_id.id, name=session.task_id.name))
+        lines.append('\n' + _('Choose an action or send "help".'))
         return [_buttons('\n'.join(lines), [
-            ('projects', '📁 Проекты'), ('tasks', '📋 Мои задачи'), ('help', '❓ Команды')])]
+            ('projects', _('📁 Projects')), ('tasks', _('📋 My tasks')), ('help', _('❓ Commands'))])]
 
     def _cmd_help(self, session, arg):
-        return [_text(HELP_TEXT)]
+        return [_text(self.env._(HELP_TEXT))]
 
     def _cmd_projects(self, session, arg):
+        _ = self.env._
         if arg:
             return self._cmd_project(session, arg)
         Project = self.env['project.project']
@@ -493,22 +527,26 @@ class WaTaskBot(models.AbstractModel):
         total = Project.search_count(domain)
         projects = Project.search(domain, order='sequence, name, id', limit=LIST_LIMIT)
         if not projects:
-            return [_text('Нет доступных проектов.')]
-        lines = ['📁 Проекты (%s):' % total, '']
+            return [_text(_('No projects available.'))]
+        lines = [_('📁 Projects (%s):', total), '']
         lines += ['%s. %s' % (p.id, p.name) for p in projects]
         if total > len(projects):
-            lines.append('… и ещё %s. Откройте проект командой «проект <номер>».' % (total - len(projects)))
-        rows = [('project:%s' % p.id, p.name, '№%s · задач: %s' % (p.id, p.task_count)) for p in projects]
-        return [_list('\n'.join(lines), 'Проекты', 'Проекты', rows)]
+            lines.append(_('… and %s more. Open a project with "project <number>".', total - len(projects)))
+        rows = [('project:%s' % p.id, p.name, _('No. %(id)s · tasks: %(count)s', id=p.id, count=p.task_count))
+                for p in projects]
+        return [_list('\n'.join(lines), _('Projects'), _('Projects'), rows)]
 
     def _cmd_project(self, session, arg):
+        _ = self.env._
         if not arg and session.project_id:
             project = self._current_project(session)
         else:
-            project_id = self._int_arg(arg, ('проекта', 'проект'))
-            project = self.env['project.project'].browse(project_id).exists()
+            arg = (arg or '').strip().lstrip('#')
+            if not arg.isdigit():
+                raise BotError(_('Specify the project number, for example: project 5'))
+            project = self.env['project.project'].browse(int(arg)).exists()
             if not project:
-                raise BotError('Проект №%s не найден.' % project_id)
+                raise BotError(_('Project #%s not found.', arg))
             project.check_access('read')
         session.write({'project_id': project.id, 'task_id': False})
         Task = self.env['project.task']
@@ -516,7 +554,7 @@ class WaTaskBot(models.AbstractModel):
                   ('state', 'not in', CLOSED_TASK_STATES)]
         total = Task.search_count(domain)
         tasks = Task.search(domain, order='priority desc, date_deadline asc, id desc', limit=LIST_LIMIT)
-        body = '📁 *%s*\nОткрытых задач: %s\nСоздать задачу: «новая <название>».' % (project.name, total)
+        body = '📁 *%s*\n%s' % (project.name, _('Open tasks: %s\nCreate a task: "new <name>".', total))
         return self._tasks_reply(body, tasks, total)
 
     def _cmd_my_tasks(self, session, arg):
@@ -526,7 +564,7 @@ class WaTaskBot(models.AbstractModel):
         domain = [('user_ids', 'in', self.env.uid), ('state', 'not in', CLOSED_TASK_STATES)]
         total = Task.search_count(domain)
         tasks = Task.search(domain, order='date_deadline asc, priority desc, id desc', limit=LIST_LIMIT)
-        return self._tasks_reply('📋 Мои открытые задачи: %s' % total, tasks, total)
+        return self._tasks_reply(self.env._('📋 My open tasks: %s', total), tasks, total)
 
     def _cmd_task(self, session, arg):
         if not arg:
@@ -536,8 +574,9 @@ class WaTaskBot(models.AbstractModel):
         return self._task_card(self._open_task(session, arg))
 
     def _cmd_new_task(self, session, arg):
+        _ = self.env._
         if not arg:
-            raise BotError('Укажите название: «новая Подготовить договор».')
+            raise BotError(_('Specify a name: "new Prepare the contract".'))
         project = self._current_project(session)
         task = self.env['project.task'].create({
             'name': arg,
@@ -545,11 +584,13 @@ class WaTaskBot(models.AbstractModel):
             'user_ids': [(4, self.env.uid)],
         })
         session.task_id = task
-        return [_text('✅ Создана задача #%s в проекте «%s».' % (task.id, project.name))] + self._task_card(task)
+        return [_text(_('✅ Task #%(id)s created in project "%(project)s".', id=task.id, project=project.name))] \
+            + self._task_card(task)
 
     def _cmd_subtask(self, session, arg):
+        _ = self.env._
         if not arg:
-            raise BotError('Укажите название: «подзадача Согласовать смету».')
+            raise BotError(_('Specify a name: "subtask Approve the estimate".'))
         parent = self._current_task(session)
         task = self.env['project.task'].create({
             'name': arg,
@@ -557,15 +598,16 @@ class WaTaskBot(models.AbstractModel):
             'project_id': parent.project_id.id,
             'user_ids': [(4, self.env.uid)],
         })
-        return [_text('✅ Создана подзадача #%s для #%s «%s».\nОткрыть: «задача %s».'
-                      % (task.id, parent.id, parent.name, task.id))]
+        return [_text(_('✅ Subtask #%(id)s created for #%(parent_id)s "%(parent)s".\nOpen it: "task %(id)s".',
+                        id=task.id, parent_id=parent.id, parent=parent.name))]
 
     def _cmd_subtasks(self, session, arg):
+        _ = self.env._
         task = self._current_task(session)
         subtasks = task.child_ids
         if not subtasks:
-            return [_text('У задачи #%s нет подзадач.\nСоздать: «подзадача <название>».' % task.id)]
-        return self._tasks_reply('🧩 Подзадачи #%s %s:' % (task.id, task.name),
+            return [_text(_('Task #%s has no subtasks.\nCreate one: "subtask <name>".', task.id))]
+        return self._tasks_reply(_('🧩 Subtasks of #%(id)s %(name)s:', id=task.id, name=task.name),
                                  subtasks[:LIST_LIMIT], len(subtasks))
 
     def _cmd_checklist(self, session, arg):
@@ -573,7 +615,7 @@ class WaTaskBot(models.AbstractModel):
 
     def _cmd_check_add(self, session, arg):
         if not arg:
-            raise BotError('Укажите текст пункта: «чек Позвонить клиенту».')
+            raise BotError(self.env._('Specify the item text: "check Call the customer".'))
         task = self._current_task(session)
         names = [line.strip(' -•\t') for line in arg.split(';') if line.strip(' -•\t')]
         last_seq = max(task.checklist_ids.mapped('sequence') or [0])
@@ -586,17 +628,17 @@ class WaTaskBot(models.AbstractModel):
         task = self._current_task(session)
         items = self._checklist_items(task, arg)
         items.write({'state': state})
-        return [_text('Пункт(ы) %s: %s.' % (', '.join(items.mapped('name')), CHECKLIST_LABELS_RU[state].lower()))] \
-            + self._checklist_reply(task)
+        return [_text(self.env._('%(items)s: %(state)s.', items=', '.join(items.mapped('name')),
+                                 state=self._checklist_state_label(state)))] + self._checklist_reply(task)
 
     def _cmd_done(self, session, arg):
         if not arg:
-            return self._cmd_status(session, 'готово')
+            return self._set_task_state(session, '1_done')
         return self._set_items_state(session, arg, 'done')
 
     def _cmd_check_progress(self, session, arg):
         if not arg:
-            return self._cmd_status(session, 'в работе')
+            return self._set_task_state(session, '01_in_progress')
         return self._set_items_state(session, arg, 'in_progress')
 
     def _cmd_check_todo(self, session, arg):
@@ -610,9 +652,10 @@ class WaTaskBot(models.AbstractModel):
         items = self._checklist_items(task, arg)
         names = ', '.join(items.mapped('name'))
         items.unlink()
-        return [_text('🗑 Удалено: %s' % names)] + self._checklist_reply(task)
+        return [_text(self.env._('🗑 Deleted: %s', names))] + self._checklist_reply(task)
 
     def _cmd_remind(self, session, arg):
+        _ = self.env._
         task = self._current_task(session)
         parts = (arg or '').split(None, 1)
         if len(parts) == 2 and parts[0].isdigit() and int(parts[0]) <= 1000:
@@ -621,85 +664,92 @@ class WaTaskBot(models.AbstractModel):
             item.write({'reminder_datetime': when})
             if not item.user_id:
                 item.user_id = self.env.user
-            return [_text('⏰ Напомню про «%s» %s.' % (item.name, self._fmt_dt(when)))]
+            return [_text(_('⏰ I will remind you about "%(item)s" on %(when)s.',
+                            item=item.name, when=self._fmt_dt(when)))]
         when = self._parse_datetime(arg)
         task.write({'wa_reminder_datetime': when})
-        return [_text('⏰ Напомню исполнителям задачи #%s %s.' % (task.id, self._fmt_dt(when)))]
+        return [_text(_('⏰ I will remind the assignees of task #%(id)s on %(when)s.',
+                        id=task.id, when=self._fmt_dt(when)))]
 
     def _cmd_deadline(self, session, arg):
+        _ = self.env._
         task = self._current_task(session)
         if not arg:
-            raise BotError('Укажите срок: «срок 25.12 18:00».')
+            raise BotError(_('Specify the deadline: "deadline 25.12 18:00".'))
         when = self._parse_datetime(arg)
         task.write({'date_deadline': when})
-        return [_text('📅 Срок задачи #%s: %s.' % (task.id, self._fmt_dt(when)))]
+        return [_text(_('📅 Deadline of task #%(id)s: %(when)s.', id=task.id, when=self._fmt_dt(when)))]
 
     def _project_stages(self, task):
         if not task.project_id:
-            raise BotError('Задача без проекта: этапы недоступны.')
+            raise BotError(self.env._('The task has no project: stages are not available.'))
         return task.project_id.type_ids.sorted(lambda s: (s.sequence, s.id))
 
     def _cmd_stages(self, session, arg):
+        _ = self.env._
         task = self._current_task(session)
         stages = self._project_stages(task)
         if not stages:
-            raise BotError('В проекте нет этапов.')
-        lines = ['📊 Этапы проекта «%s» (текущий: %s):' % (task.project_id.name, task.stage_id.name or '—'), '']
+            raise BotError(_('The project has no stages.'))
+        lines = [_('📊 Stages of project "%(project)s" (current: %(stage)s):',
+                   project=task.project_id.name, stage=task.stage_id.name or '—'), '']
         lines += ['%s. %s%s' % (i, s.name, ' ◀️' if s == task.stage_id else '') for i, s in enumerate(stages, 1)]
-        lines.append('\nПеревести: «этап <номер>».')
-        rows = [('stage:%s:%s' % (task.id, s.id), s.name, 'Текущий' if s == task.stage_id else '')
+        lines.append('\n' + _('Move: "stage <number>".'))
+        rows = [('stage:%s:%s' % (task.id, s.id), s.name, _('Current') if s == task.stage_id else '')
                 for s in stages[:LIST_LIMIT]]
-        return [_list('\n'.join(lines), 'Этапы', 'Этапы', rows)]
+        return [_list('\n'.join(lines), _('Stages'), _('Stages'), rows)]
 
     def _cmd_stage(self, session, arg):
         if not arg:
             return self._cmd_stages(session, arg)
         task = self._current_task(session)
         stages = self._project_stages(task)
-        stage = self.env['project.task.type']
         if arg.isdigit() and 1 <= int(arg) <= len(stages):
             stage = stages[int(arg) - 1]
         else:
             stage = stages.filtered(lambda s: s.name.lower() == arg.lower()) \
                 or stages.filtered(lambda s: arg.lower() in s.name.lower())
         if len(stage) != 1:
-            raise BotError('Этап «%s» не найден. Список: «этапы».' % arg)
+            raise BotError(self.env._('Stage "%s" not found. List: "stages".', arg))
         return self._set_stage(session, stage)
 
     def _set_stage(self, session, stage):
         task = self._current_task(session)
         if stage not in self._project_stages(task):
-            raise BotError('Этап не относится к проекту задачи.')
+            raise BotError(self.env._('This stage does not belong to the task project.'))
         task.write({'stage_id': stage.id})
-        return [_text('📊 Задача #%s переведена на этап «%s».' % (task.id, stage.name))] + self._task_card(task)
+        return [_text(self.env._('📊 Task #%(id)s moved to stage "%(stage)s".', id=task.id, stage=stage.name))] \
+            + self._task_card(task)
 
     def _cmd_status(self, session, arg):
+        _ = self.env._
         task = self._current_task(session)
         if not arg:
-            lines = ['🔁 Статус задачи #%s: %s' % (task.id, TASK_STATE_LABELS_RU.get(task.state, task.state)),
-                     '', 'Изменить: «статус готово | в работе | изменения | одобрено | отменено».']
-            rows = [('state:%s:%s' % (task.id, code), TASK_STATE_LABELS_RU[code], '')
+            lines = [_('🔁 Status of task #%(id)s: %(state)s', id=task.id, state=self._task_state_label(task.state)),
+                     '', _('Change: "status done | in progress | changes | approved | cancel".')]
+            rows = [('state:%s:%s' % (task.id, code), self._task_state_label(code), '')
                     for code in TASK_STATE_WORDS if code != task.state]
-            return [_list('\n'.join(lines), 'Статус', 'Статусы', rows)]
+            return [_list('\n'.join(lines), _('Status'), _('Statuses'), rows)]
         word = arg.strip().lower()
         for code, words in TASK_STATE_WORDS.items():
             if word in words:
                 return self._set_task_state(session, code)
-        raise BotError('Неизвестный статус «%s». Доступно: готово, в работе, изменения, одобрено, отменено.' % arg)
+        raise BotError(_('Unknown status "%s". Available: done, in progress, changes, approved, cancel.', arg))
 
     def _set_task_state(self, session, code):
         if code not in TASK_STATE_WORDS:
-            raise BotError('Неизвестный статус.')
+            raise BotError(self.env._('Unknown status.'))
         task = self._current_task(session)
         task.write({'state': code})
-        return [_text('🔁 Статус задачи #%s: %s.' % (task.id, TASK_STATE_LABELS_RU[code]))]
+        return [_text(self.env._('🔁 Status of task #%(id)s: %(state)s.',
+                                 id=task.id, state=self._task_state_label(code)))]
 
     def _cmd_comment(self, session, arg):
         if not arg:
-            raise BotError('Укажите текст: «коммент Клиент подтвердил».')
+            raise BotError(self.env._('Specify the text: "comment The customer confirmed".'))
         task = self._current_task(session)
         task.message_post(body=arg, message_type='comment', subtype_xmlid='mail.mt_comment')
-        return [_text('💬 Комментарий добавлен к задаче #%s.' % task.id)]
+        return [_text(self.env._('💬 Comment added to task #%s.', task.id))]
 
     def _cmd_back(self, session, arg):
         task = session.task_id

@@ -92,9 +92,9 @@ class WaTaskApi(models.AbstractModel):
                     'type': 'list',
                     'body': {'text': shorten(reply['body'], INTERACTIVE_BODY_LIMIT)},
                     'action': {
-                        'button': shorten(reply.get('button') or 'Выбрать', BUTTON_TITLE_LIMIT),
+                        'button': shorten(reply.get('button') or 'Select', BUTTON_TITLE_LIMIT),
                         'sections': [{
-                            'title': shorten(reply.get('section') or 'Список', ROW_TITLE_LIMIT),
+                            'title': shorten(reply.get('section') or 'List', ROW_TITLE_LIMIT),
                             'rows': rows,
                         }],
                     },

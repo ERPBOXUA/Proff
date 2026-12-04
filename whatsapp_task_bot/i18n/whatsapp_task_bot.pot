@@ -1,0 +1,1222 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* whatsapp_task_bot
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 12:07+0000\n"
+"PO-Revision-Date: 2026-12-04 12:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "%(items)s: %(state)s."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,help:whatsapp_task_bot.field_project_task__wa_reminder_datetime
+msgid "A WhatsApp reminder is sent to the assignees at this time."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,help:whatsapp_task_bot.field_project_task_checklist__reminder_datetime
+msgid "A WhatsApp reminder is sent to the responsible user at this time."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__wa_task_access_token
+msgid "Access Token"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__wa_task_app_secret
+msgid "App Secret"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,help:whatsapp_task_bot.field_res_config_settings__wa_task_template_name
+msgid ""
+"Approved WhatsApp template with exactly one body variable {{1}}. It is used "
+"for notifications and reminders when the user has not written to the bot "
+"during the last 24 hours (Meta customer service window)."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+msgid "Assigned by: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Assignees: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__attempts
+msgid "Attempts"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__body
+msgid "Body"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.res_config_settings_view_form_inherit_wa_task_bot
+msgid ""
+"Callback URL and verify token to enter in Meta → WhatsApp → Configuration. "
+"Subscribe to the 'messages' field."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__project_task_checklist__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid ""
+"Cannot read the date \"%s\". Examples: tomorrow 10:00, 25.12 14:30, "
+"2026-12-25, in 2h."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Change: \"status done | in progress | changes | approved | cancel\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+msgid "Changed by: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task__checklist_ids
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_list
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.view_task_form2_inherit_wa_task_bot
+msgid "Checklist"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Checklist (%(done)s/%(total)s, %(percent)s%%):"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task__checklist_count
+msgid "Checklist Count"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task__checklist_done_count
+msgid "Checklist Done Count"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Checklist item not found."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task__checklist_progress
+msgid "Checklist progress"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+msgid "Checklist: %(done)s/%(total)s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.actions.act_window,name:whatsapp_task_bot.project_task_checklist_action
+#: model:ir.ui.menu,name:whatsapp_task_bot.menu_project_task_checklist
+msgid "Checklists"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Choose an action or send \"help\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid ""
+"Commands: check <text>, done <no.>, subtask <name>, deadline <date>, remind "
+"<date>."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model,name:whatsapp_task_bot.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__create_uid
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__create_uid
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__create_date
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__create_date
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.res_config_settings_view_form_inherit_wa_task_bot
+msgid ""
+"Credentials of the WhatsApp Business phone number (Meta for Developers → "
+"WhatsApp → API Setup)"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Current"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Current project: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Current task: #%(id)s %(name)s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_form
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_list
+msgid "Date"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__deadline
+msgid "Deadline"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py:0
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Deadline: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__state__delivered
+msgid "Delivered"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__direction
+msgid "Direction"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__display_name
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__display_name
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__project_task_checklist__state__done
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_list
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.view_task_form2_inherit_wa_task_bot
+msgid "Done"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__done_date
+msgid "Done Date"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__done_user_id
+msgid "Done by"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__error
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_form
+msgid "Error"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__state__failed
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_search
+msgid "Failed"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__wa_task_api_version
+msgid "Graph API version"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_search
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Hello, %s! 👋"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "I only understand text messages and buttons. Send \"menu\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__id
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__id
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__id
+msgid "ID"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__project_task_checklist__state__in_progress
+msgid "In Progress"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__direction__in
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_search
+msgid "Incoming"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__message_type__interactive
+msgid "Interactive"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,help:whatsapp_task_bot.field_res_users__wa_task_phone
+msgid ""
+"International format, e.g. +380 67 123 45 67. Messages from this number are "
+"processed by the WhatsApp task bot on behalf of this user."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Invalid time: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__is_overdue
+msgid "Is Overdue"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py:0
+msgid "Item status: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__write_uid
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__write_uid
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__write_date
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__write_date
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__last_inbound
+msgid "Last message from user"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Mark as done"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Mark done"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Mark: \"done 1 2\", status: \"progress 3\", reminder: \"remind 1 tomorrow 10:00\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__message_type
+msgid "Message Type"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.view_users_form_inherit_wa_task_bot
+msgid ""
+"Messages from this number are handled by the WhatsApp task bot on behalf of "
+"this user."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.res_config_settings_view_form_inherit_wa_task_bot
+msgid "Meta WhatsApp Cloud API"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Move: \"stage <number>\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_search
+msgid "My items"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__name
+msgid "Name"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "No open tasks."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "No projects available."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "No. %(id)s · tasks: %(count)s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__message_type__notification
+msgid "Notification"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__wa_task_template_name
+msgid "Notification template"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.res_config_settings_view_form_inherit_wa_task_bot
+msgid "Notifications"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.res_config_settings_view_form_inherit_wa_task_bot
+msgid ""
+"Notify assignees in WhatsApp. Outside the 24h window an approved template "
+"with one {{1}} variable is required."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__wa_task_notify_assign
+msgid "Notify on assignment"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__wa_task_notify_stage
+msgid "Notify on stage / status change"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.constraint,message:whatsapp_task_bot.constraint_wa_task_session_user_uniq
+msgid "Only one WhatsApp session per user."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_search
+msgid "Open"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Open a task first: \"task <number>\" or \"tasks\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Open items"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid ""
+"Open tasks: %s\n"
+"Create a task: \"new <name>\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__message_type__other
+msgid "Other"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__direction__out
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_search
+msgid "Outgoing"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+msgid "Parent task: #%(id)s \"%(name)s\""
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Parent task: #%(id)s %(name)s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__payload
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_form
+msgid "Payload"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_search
+msgid "Pending reminder"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__phone
+msgid "Phone"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__wa_task_phone_number_id
+msgid "Phone Number ID"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__project_id
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__project_id
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_search
+msgid "Project"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Project #%s not found."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py:0
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Project: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Projects"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__state__queued
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_search
+msgid "Queued"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,help:whatsapp_task_bot.field_wa_task_message__payload
+msgid "Raw JSON sent to / received from WhatsApp."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__state__read
+msgid "Read"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__state__received
+msgid "Received"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__reminder_datetime
+msgid "Reminder"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__reminder_sent
+msgid "Reminder Sent"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py:0
+msgid "Reply \"task %s\" to open the task."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_list
+msgid "Reset"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__user_id
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_search
+msgid "Responsible"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_form
+msgid "Retry"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Select a project first: \"projects\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,help:whatsapp_task_bot.field_res_users__wa_task_notify
+msgid "Send task notifications and reminders to this user in WhatsApp."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__state__sent
+msgid "Sent"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Specify a date, for example: tomorrow 10:00, 25.12 14:30, in 2h."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Specify a name: \"new Prepare the contract\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Specify a name: \"subtask Approve the estimate\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Specify the checklist item number, for example: done 2"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Specify the deadline: \"deadline 25.12 18:00\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Specify the item text: \"check Call the customer\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Specify the project number, for example: project 5"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Specify the task number, for example: task 5"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Specify the text: \"comment The customer confirmed\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Stage \"%s\" not found. List: \"stages\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+msgid "Stage: %(old)s → %(new)s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Stage: %(stage)s | Status: %(state)s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Stages"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_list
+msgid "Start"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__state
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__state
+msgid "State"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_search
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_search
+msgid "Status"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+msgid "Status: %(old)s → %(new)s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Statuses"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Subtasks (%s):"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model,name:whatsapp_task_bot.model_project_task
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task_checklist__task_id
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__task_id
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__task_id
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.project_task_checklist_view_search
+msgid "Task"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py:0
+msgid "Task #%(id)s \"%(name)s\""
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid ""
+"Task #%s has no subtasks.\n"
+"Create one: \"subtask <name>\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Task #%s not found."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model,name:whatsapp_task_bot.model_project_task_checklist
+msgid "Task checklist item"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Tasks"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__message_type__template
+msgid "Template"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__wa_task_template_lang
+msgid "Template language"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__wa_task_message__message_type__text
+msgid "Text"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "The checklist is empty. Add an item: \"check <text>\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid ""
+"The checklist of task #%s is empty.\n"
+"Add an item: \"check <text>\" or \"+ <text>\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "The project has no stages."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "The task has no project: stages are not available."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "There is no item %(index)s. The checklist has %(count)s item(s)."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.constraint,message:whatsapp_task_bot.constraint_res_users_wa_task_phone_uniq
+msgid "This WhatsApp number is already linked to another user."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid ""
+"This WhatsApp number is not linked to an Odoo user. Ask your administrator "
+"to set the number in your user form (\"WhatsApp\" tab)."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "This stage does not belong to the task project."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields.selection,name:whatsapp_task_bot.selection__project_task_checklist__state__todo
+msgid "To Do"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Unknown command \"%(text)s\". Send \"help\" for the list of commands or \"menu\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid ""
+"Unknown status \"%s\". Available: done, in progress, changes, approved, "
+"cancel."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "Unknown status."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model,name:whatsapp_task_bot.model_res_users
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__user_id
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_session__user_id
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.wa_task_message_view_search
+msgid "User"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task__wa_reminder_sent
+msgid "Wa Reminder Sent"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_users__wa_task_phone_normalized
+msgid "Wa Task Phone Normalized"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.res_config_settings_view_form_inherit_wa_task_bot
+msgid "Webhook"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__wa_task_webhook_url
+msgid "Webhook URL"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_config_settings__wa_task_verify_token
+msgid "Webhook Verify Token"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.view_task_form2_inherit_wa_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.view_users_form_inherit_wa_task_bot
+msgid "WhatsApp"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model,name:whatsapp_task_bot.model_wa_task_api
+msgid "WhatsApp Cloud API client"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.ui.menu,name:whatsapp_task_bot.menu_wa_task_message
+msgid "WhatsApp Messages"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.res_config_settings_view_form_inherit_wa_task_bot
+msgid "WhatsApp Task Bot"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.actions.server,name:whatsapp_task_bot.ir_cron_wa_task_reminders_ir_actions_server
+msgid "WhatsApp Task Bot: checklist and task reminders"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.actions.server,name:whatsapp_task_bot.ir_cron_wa_task_send_queue_ir_actions_server
+msgid "WhatsApp Task Bot: send queued messages"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_wa_task_message__wa_message_id
+msgid "WhatsApp message ID"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.actions.act_window,name:whatsapp_task_bot.wa_task_message_action
+msgid "WhatsApp messages"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_users__wa_task_notify
+msgid "WhatsApp notifications"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_res_users__wa_task_phone
+msgid "WhatsApp number"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model.fields,field_description:whatsapp_task_bot.field_project_task__wa_reminder_datetime
+msgid "WhatsApp reminder"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model,name:whatsapp_task_bot.model_wa_task_bot
+msgid "WhatsApp task bot"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model,name:whatsapp_task_bot.model_wa_task_message
+msgid "WhatsApp task bot message"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model:ir.model,name:whatsapp_task_bot.model_wa_task_session
+msgid "WhatsApp task bot session"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py:0
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "due %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#: model_terms:ir.ui.view,arch_db:whatsapp_task_bot.res_config_settings_view_form_inherit_wa_task_bot
+msgid "task_notification"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "… and %s more. Open a project with \"project <number>\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "… and %s more. Open a task with \"task <number>\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task_checklist.py:0
+msgid "⏰ Checklist reminder"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "⏰ I will remind the assignees of task #%(id)s on %(when)s."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "⏰ I will remind you about \"%(item)s\" on %(when)s."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "⏰ Reminder: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+msgid "⏰ Task reminder: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "☑️ Checklist #%(id)s %(name)s (%(done)s/%(total)s, %(percent)s%%)"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "✅ Done"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid ""
+"✅ Subtask #%(id)s created for #%(parent_id)s \"%(parent)s\".\n"
+"Open it: \"task %(id)s\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "✅ Task #%(id)s created in project \"%(project)s\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "❓ Commands"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "⬅️ Back"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "🏠 Menu"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "💬 Comment added to task #%s."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "📁 Projects"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "📁 Projects (%s):"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "📅 Deadline of task #%(id)s: %(when)s."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "📊 Stages"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "📊 Stages of project \"%(project)s\" (current: %(stage)s):"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "📊 Task #%(id)s moved to stage \"%(stage)s\"."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "📋 My open tasks: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "📋 My tasks"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+msgid "📌 A task was assigned to you: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "🔁 Status"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "🔁 Status of task #%(id)s: %(state)s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "🔁 Status of task #%(id)s: %(state)s."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/project_task.py:0
+msgid "🔄 Task %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "🗑 Deleted: %s"
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid ""
+"🤖 *Task bot commands*\n"
+"\n"
+"*Navigation*\n"
+"• menu — main menu\n"
+"• projects — list of projects\n"
+"• project 5 — open project #5\n"
+"• tasks — my open tasks\n"
+"• task 12 (or #12) — open a task\n"
+"• back — to the parent task / project\n"
+"\n"
+"*Create*\n"
+"• new <name> — task in the current project\n"
+"• subtask <name> — subtask of the current task\n"
+"• subtasks — list of subtasks\n"
+"• comment <text> — comment on the task\n"
+"\n"
+"*Checklist of the current task*\n"
+"• checklist — show\n"
+"• check <text> (or + <text>) — add an item (several: separate with ;)\n"
+"• done 1 3 — mark items as done\n"
+"• progress 2 / todo 2 / cancel 2 — change item status\n"
+"• delete 2 — delete an item\n"
+"\n"
+"*Statuses and dates*\n"
+"• stages — project stages, stage 2 — move the task\n"
+"• status done | in progress | changes | approved | cancel\n"
+"• done — close the task\n"
+"• deadline 25.12 18:00 — task deadline\n"
+"• remind tomorrow 10:00 — task reminder\n"
+"• remind 2 in 3h — reminder for checklist item 2\n"
+"\n"
+"Dates: today, tomorrow, 25.12, 25.12.2026 14:30, 2026-12-25, in 30m / 2h / 3d."
+msgstr ""
+
+#. module: whatsapp_task_bot
+#. odoo-python
+#: code:addons/whatsapp_task_bot/models/wa_task_bot.py:0
+msgid "🧩 Subtasks of #%(id)s %(name)s:"
+msgstr ""
