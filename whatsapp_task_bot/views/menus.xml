@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_project_task_checklist" name="Checklists" parent="project.menu_main_pm"
+              action="project_task_checklist_action" sequence="25"/>
+    <menuitem id="menu_wa_task_message" name="WhatsApp Messages" parent="project.menu_project_config"
+              action="wa_task_message_action" sequence="90" groups="project.group_project_manager"/>
+</odoo>

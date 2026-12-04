@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_wa_task_bot" model="ir.ui.view">
+        <field name="name">res.config.settings.form.wa.task.bot</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="project.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='project']" position="inside">
+                <block title="WhatsApp Task Bot" id="wa_task_bot">
+                    <setting id="wa_task_bot_api" string="Meta WhatsApp Cloud API"
+                             help="Credentials of the WhatsApp Business phone number (Meta for Developers → WhatsApp → API Setup)">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="wa_task_phone_number_id" class="col-lg-4 o_light_label"/>
+                                <field name="wa_task_phone_number_id"/>
+                            </div>
+                            <div class="row">
+                                <label for="wa_task_access_token" class="col-lg-4 o_light_label"/>
+                                <field name="wa_task_access_token" password="True"/>
+                            </div>
+                            <div class="row">
+                                <label for="wa_task_app_secret" class="col-lg-4 o_light_label"/>
+                                <field name="wa_task_app_secret" password="True"/>
+                            </div>
+                            <div class="row">
+                                <label for="wa_task_api_version" class="col-lg-4 o_light_label"/>
+                                <field name="wa_task_api_version"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="wa_task_bot_webhook" string="Webhook"
+                             help="Callback URL and verify token to enter in Meta → WhatsApp → Configuration. Subscribe to the 'messages' field.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="wa_task_webhook_url" class="col-lg-4 o_light_label"/>
+                                <field name="wa_task_webhook_url" widget="CopyClipboardChar"/>
+                            </div>
+                            <div class="row">
+                                <label for="wa_task_verify_token" class="col-lg-4 o_light_label"/>
+                                <field name="wa_task_verify_token"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="wa_task_bot_notifications" string="Notifications"
+                             help="Notify assignees in WhatsApp. Outside the 24h window an approved template with one {{1}} variable is required.">
+                        <div class="content-group">
+                            <div class="mt8"><field name="wa_task_notify_assign"/>
+                                <label for="wa_task_notify_assign" class="o_light_label"/></div>
+                            <div><field name="wa_task_notify_stage"/>
+                                <label for="wa_task_notify_stage" class="o_light_label"/></div>
+                            <div class="row mt8">
+                                <label for="wa_task_template_name" class="col-lg-4 o_light_label"/>
+                                <field name="wa_task_template_name" placeholder="task_notification"/>
+                            </div>
+                            <div class="row">
+                                <label for="wa_task_template_lang" class="col-lg-4 o_light_label"/>
+                                <field name="wa_task_template_lang"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

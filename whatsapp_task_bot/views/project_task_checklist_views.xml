@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_checklist_view_list" model="ir.ui.view">
+        <field name="name">project.task.checklist.list</field>
+        <field name="model">project.task.checklist</field>
+        <field name="arch" type="xml">
+            <list string="Checklist" editable="bottom" decoration-muted="state == 'cancelled'"
+                  decoration-success="state == 'done'" decoration-danger="is_overdue">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="task_id" optional="show"/>
+                <field name="project_id" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="deadline" optional="show"/>
+                <field name="reminder_datetime" optional="show"/>
+                <field name="reminder_sent" optional="hide"/>
+                <field name="is_overdue" column_invisible="True"/>
+                <field name="state" widget="badge" decoration-info="state == 'in_progress'"
+                       decoration-success="state == 'done'" decoration-muted="state == 'cancelled'"/>
+                <button name="action_set_in_progress" type="object" icon="fa-play" title="Start"
+                        invisible="state != 'todo'"/>
+                <button name="action_set_done" type="object" icon="fa-check" title="Done"
+                        invisible="state in ('done', 'cancelled')"/>
+                <button name="action_set_todo" type="object" icon="fa-undo" title="Reset"
+                        invisible="state == 'todo'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="project_task_checklist_view_search" model="ir.ui.view">
+        <field name="name">project.task.checklist.search</field>
+        <field name="model">project.task.checklist</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="task_id"/>
+                <field name="project_id"/>
+                <field name="user_id"/>
+                <filter name="my" string="My items" domain="[('user_id', '=', uid)]"/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('todo', 'in_progress'))]"/>
+                <filter name="with_reminder" string="Pending reminder"
+                        domain="[('reminder_datetime', '!=', False), ('reminder_sent', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_task" string="Task" context="{'group_by': 'task_id'}"/>
+                    <filter name="group_user" string="Responsible" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="project_task_checklist_action" model="ir.actions.act_window">
+        <field name="name">Checklists</field>
+        <field name="res_model">project.task.checklist</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_my': 1, 'search_default_open': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wa_task_message_view_list" model="ir.ui.view">
+        <field name="name">wa.task.message.list</field>
+        <field name="model">wa.task.message</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-danger="state == 'failed'" decoration-muted="direction == 'in'">
+                <field name="create_date" string="Date"/>
+                <field name="direction"/>
+                <field name="phone"/>
+                <field name="user_id"/>
+                <field name="message_type"/>
+                <field name="body"/>
+                <field name="task_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state in ('delivered', 'read')"
+                       decoration-danger="state == 'failed'" decoration-info="state == 'queued'"/>
+                <field name="error" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="wa_task_message_view_form" model="ir.ui.view">
+        <field name="name">wa.task.message.form</field>
+        <field name="model">wa.task.message</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_retry" type="object" string="Retry" class="btn-primary"
+                            invisible="state != 'failed' or direction != 'out'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="direction"/>
+                            <field name="phone"/>
+                            <field name="user_id"/>
+                            <field name="task_id"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Date"/>
+                            <field name="message_type"/>
+                            <field name="wa_message_id"/>
+                            <field name="attempts"/>
+                        </group>
+                    </group>
+                    <field name="body"/>
+                    <group string="Error" invisible="not error">
+                        <field name="error" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Payload" groups="base.group_no_one">
+                        <field name="payload" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="wa_task_message_view_search" model="ir.ui.view">
+        <field name="name">wa.task.message.search</field>
+        <field name="model">wa.task.message</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="phone"/>
+                <field name="user_id"/>
+                <field name="task_id"/>
+                <field name="body"/>
+                <filter name="incoming" string="Incoming" domain="[('direction', '=', 'in')]"/>
+                <filter name="outgoing" string="Outgoing" domain="[('direction', '=', 'out')]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <filter name="queued" string="Queued" domain="[('state', '=', 'queued')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="wa_task_message_action" model="ir.actions.act_window">
+        <field name="name">WhatsApp messages</field>
+        <field name="res_model">wa.task.message</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

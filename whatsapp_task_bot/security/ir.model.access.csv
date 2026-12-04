@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_project_task_checklist_user,project.task.checklist.user,model_project_task_checklist,project.group_project_user,1,1,1,1
+access_project_task_checklist_manager,project.task.checklist.manager,model_project_task_checklist,project.group_project_manager,1,1,1,1
+access_wa_task_message_manager,wa.task.message.manager,model_wa_task_message,project.group_project_manager,1,0,0,0
+access_wa_task_message_system,wa.task.message.system,model_wa_task_message,base.group_system,1,1,1,1
+access_wa_task_session_system,wa.task.session.system,model_wa_task_session,base.group_system,1,1,1,1

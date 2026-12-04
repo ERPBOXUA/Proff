@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_form2_inherit_wa_task_bot" model="ir.ui.view">
+        <field name="name">project.task.form.wa.task.bot</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='description_page']" position="after">
+                <page name="checklist_page" string="Checklist">
+                    <div class="d-flex align-items-center gap-3 mb-2" invisible="not checklist_count">
+                        <field name="checklist_progress" widget="progressbar" class="w-50"/>
+                        <span><field name="checklist_done_count" class="oe_inline"/> / <field name="checklist_count" class="oe_inline"/></span>
+                    </div>
+                    <field name="checklist_ids" context="{'default_user_id': uid}">
+                        <list editable="bottom" decoration-muted="state == 'cancelled'"
+                              decoration-success="state == 'done'" decoration-danger="is_overdue">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="deadline" optional="show"/>
+                            <field name="reminder_datetime" optional="show"/>
+                            <field name="reminder_sent" optional="hide"/>
+                            <field name="is_overdue" column_invisible="True"/>
+                            <field name="state" widget="badge" decoration-info="state == 'in_progress'"
+                                   decoration-success="state == 'done'" decoration-muted="state == 'cancelled'"/>
+                            <button name="action_set_done" type="object" icon="fa-check" title="Done"
+                                    invisible="state in ('done', 'cancelled')"/>
+                        </list>
+                    </field>
+                    <group>
+                        <group string="WhatsApp">
+                            <field name="wa_reminder_datetime"/>
+                            <field name="wa_reminder_sent" invisible="not wa_reminder_datetime"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_tree2_inherit_wa_task_bot" model="ir.ui.view">
+        <field name="name">project.task.list.wa.task.bot</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="before">
+                <field name="checklist_progress" widget="progressbar" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
